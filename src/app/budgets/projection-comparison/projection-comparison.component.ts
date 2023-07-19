@@ -21,8 +21,7 @@ export class ProjectionComparisonComponent {
     datasets: [],
     labels: ['ENERO', 'FEBRERO', 'MARZO', 'ABRIL', 'MAYO', 'JUNIO', 'JULIO', 'AGOSTO', 'SEPTIEMBRE', 'OCTUBRE', 'NOVIEMBRE', 'DICIEMBRE']
   }
-  constructor(private earingService: EarningService) {
-  }
+  constructor(private earingService: EarningService) { }
 
   getCompartion() {
     this.earingService.getComparisonProjection(new Date(this.date.getFullYear(), 0, 1)).subscribe(data => {

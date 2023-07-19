@@ -5,9 +5,9 @@ import { MatDialog } from '@angular/material/dialog';
 import { EarningService } from '../../services/earning.service';
 import { ExecutionService } from '../../services/execution.service';
 import { GroupedExecution } from '../../interfaces/execution.model';
-import { DetailsEarningComponent } from '../details-earning/details-earning.component';
+import { DetailsEarningComponent } from '../../dialogs/details-earning/details-earning.component';
 import { GroupedEarning } from '../../interfaces/earning.model';
-import { DetailsExecutionComponent } from '../details-execution/details-execution.component';
+import { DetailsExecutionComponent } from '../../dialogs/details-execution/details-execution.component';
 import { ConfigDateComponent } from '../../bottomSheets/config-date/config-date.component';
 import { MatBottomSheet, MatBottomSheetRef } from '@angular/material/bottom-sheet';
 
@@ -59,7 +59,6 @@ export class DashboardComponent implements AfterViewInit {
     ).subscribe(data => {
       this.earning = data[0]
       this.execution = data[1];
-      console.log(data[0]);
       this.createDataChartEarning(this.earning)
       this.createDataChartExecution(this.execution)
     })
@@ -95,6 +94,7 @@ export class DashboardComponent implements AfterViewInit {
       current: collection,
       projection
     }
+
     this.chartDataEarning = {
       data: parseFloat((collection * 100 / projection).toFixed(2)),
       label: 'Recaudacion'
@@ -112,7 +112,6 @@ export class DashboardComponent implements AfterViewInit {
       width: '1600px',
       data: this.earning
     })
-
   }
 
   getEarning() {
@@ -121,6 +120,7 @@ export class DashboardComponent implements AfterViewInit {
       this.createDataChartEarning(this.earning)
     })
   }
+
   getExecution() {
     this.executionService.getByDate(this.FormDates.get('executionDate')?.value!).subscribe(data => {
       this.execution = data
@@ -132,6 +132,7 @@ export class DashboardComponent implements AfterViewInit {
     this.FormDates.get('executionDate')?.setValue(new Date)
     this.getExecution()
   }
+
   resetEarning() {
     this.FormDates.get('earningDate')?.setValue(new Date)
     this.getEarning()

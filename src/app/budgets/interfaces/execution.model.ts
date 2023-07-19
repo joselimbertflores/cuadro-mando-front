@@ -19,6 +19,14 @@ export interface GroupedExecution {
 
 }
 
+export interface departmentExecution {
+    _id: string;
+    presupuesto_vigente: number;
+    presupuesto_ejecutado: number;
+}
+
+
+
 
 export interface ExcelDataExecution {
     Secretaria: string

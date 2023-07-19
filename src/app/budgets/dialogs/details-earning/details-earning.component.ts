@@ -14,21 +14,29 @@ export class DetailsEarningComponent {
     datasets: []
   }
   constructor(@Inject(MAT_DIALOG_DATA) public data: GroupedEarning) {
+    console.log(data);
   }
   ngAfterViewInit(): void {
     const { _id, ...values } = this.data.earning
-    let projection = new Map()
+    const projection = [0, 0, 0, 0]
     this.data.projection.months.forEach(el => {
-      projection.set('ACTIVIDADES', projection.get('ACTIVIDADES') !== undefined ? projection.get('ACTIVIDADES') + el.ACTIVIDADES : 0)
-      projection.set('VEHICULOS', projection.get('VEHICULOS') !== undefined ? projection.get('VEHICULOS') + el.VEHICULOS : 0)
-      projection.set('TASAS', projection.get('TASAS') !== undefined ? projection.get('TASAS') + el.TASAS : 0)
-      projection.set('INMUEBLES', projection.get('INMUEBLES') !== undefined ? projection.get('INMUEBLES') + el.INMUEBLES : 0)
+      projection[0] = projection[0] + el.ACTIVIDADES
+      projection[1] = projection[1] + el.VEHICULOS
+      projection[2] = projection[2] + el.TASAS
+      projection[3] = projection[3] + el.INMUEBLES
     })
+    const earning = {
+      ACTIVIDADES: values.ACTIVIDADES,
+      VEHICULOS: values.VEHICULOS,
+      TASAS: values.TASAS,
+      INMUEBLES: values.INMUEBLES
+    }
+
     this.charData = {
       labels: Object.keys(values),
       datasets: [
-        { data: Object.values(values), label: 'Recaudado' },
-        { data: Object.values(Object.fromEntries(projection)), label: 'Proyectado' }
+        { data: Object.values(projection), label: 'Proyectado' },
+        { data: Object.values(earning), label: 'Recaudado' },
       ]
     }
   }

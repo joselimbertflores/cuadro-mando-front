@@ -10,15 +10,14 @@ import { GroupedExecution } from '../../interfaces/execution.model';
 })
 export class DetailsExecutionComponent {
 
-
   charData: ChartData<'bar'> = {
     labels: [],
     datasets: []
   }
+
   constructor(@Inject(MAT_DIALOG_DATA) public data: GroupedExecution) {
-
-
   }
+
   ngAfterViewInit(): void {
     let labels: string[] = []
     let ejecutado: number[] = []
@@ -28,18 +27,14 @@ export class DetailsExecutionComponent {
       labels.push(element._id)
       ejecutado.push(element.presupuesto_ejecutado)
       vigente.push(element.presupuesto_vigente)
-
     })
+
     this.charData = {
       labels: labels,
       datasets: [
         { data: ejecutado, label: 'Ejecutado' },
         { data: vigente, label: 'Vigente' }
       ]
-
     }
-  
-
   }
-
 }

@@ -7,6 +7,7 @@ import { RecordsComponent } from './pages/records/records.component';
 import { CollectionComparisonComponent } from './pages/collection-comparison/collection-comparison.component';
 import { ComparationsComponent } from './pages/comparations/comparations.component';
 import { ProjectionComparisonComponent } from './projection-comparison/projection-comparison.component';
+import { DepartmentsComponent } from './pages/execution/departments/departments.component';
 
 
 const routes: Routes = [
@@ -15,6 +16,7 @@ const routes: Routes = [
   { path: 'comparations', component: ComparationsComponent },
   { path: 'history', component: CollectionComparisonComponent },
   { path: 'projections', component: ProjectionComparisonComponent },
+  { path: 'execution/departments', component: DepartmentsComponent },
 ];
 
 @NgModule({

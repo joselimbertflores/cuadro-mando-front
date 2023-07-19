@@ -1,0 +1,49 @@
+<p>
+    <mat-toolbar>
+        <span>SECRETARIAS</span>
+    </mat-toolbar>
+</p>
+<div class="container">
+    <div class="row mb-4 shadow-lg p-3 mb-2 bg-body rounded">
+        <app-bar [barChartData]="chartData" (eventSelectChartNode)="selectSecretary($event)"></app-bar>
+    </div>
+    <div *ngIf="detalis?.data" class="row" [@fadeInUpOnEnter]>
+        <H1 class="text-center">DETALLES EJECUCION {{title}}</H1>
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered">
+                <thead>
+                    <tr>
+                        <th scope="col">Secretaria</th>
+                        <!-- <th scope="col">Cantidad programatica</th> -->
+                        <th scope="col">Presupuesto vigente</th>
+                        <th scope="col">Presupuesto ejecutado</th>
+                        <th scope="col">%</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of detalis?.data">
+                        <th scope="row">{{item.descripcionCatPrg}}</th>
+                        <!-- <td>{{item.catPrg}}</td> -->
+                        <td>{{item.presupVig|currency:'Bs.'}}</td>
+                        <td>{{item.ejecutado|currency:'Bs.'}}</td>
+                        <td style="width: 15%;">    
+
+                            <div class="progress" style="height: 20px;">
+                                <div class="progress-bar" role="progressbar"
+                                    [class]="getPercent(item.ejecutado, item.presupVig).progressClass"
+                                    [style.width]="getPercent(item.ejecutado, item.presupVig).value+'%'"
+                                    aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
+                                    {{getPercent(item.ejecutado, item.presupVig).value}} %
+                                </div>
+                            </div>
+                        </td>
+
+
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+</div>
