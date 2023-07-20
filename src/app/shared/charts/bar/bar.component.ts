@@ -33,10 +33,34 @@ export class BarComponent implements OnChanges {
         //   return `${value.toLocaleString()} Bs.`;
         // },
         labels: {
-          index: {
-            align: 'bottom',
+          // index: {
+          //   align: 'bottom',
+          //   anchor: 'end',
+          //   // font: { size: 18 },  
+          //   formatter: function (value, ctx) {
+          //     const fullMoney = ctx.chart.data.datasets[0].data[ctx.dataIndex] as number
+          //     const currentMoney = ctx.chart.data.datasets[1].data[ctx.dataIndex] as number
+          //     const percent = (currentMoney / fullMoney) * 100
+          //     if (ctx.datasetIndex === 0) {
+          //       return '100 %'
+          //     }
+          //     if (percent > 100) return '100 %'
+          //     return `${percent.toFixed(2)} %`
+          //   },
+          //   // offset: 8,
+          //   font: { size: 14 },
+          //   color: 'white',
+          //   opacity: 1
+          //   // opacity: function (ctx) {
+          //   //   return ctx.active ? 1 : 0.5;
+          //   // }
+          // },
+          value: {
+            align: 'top',
             anchor: 'end',
-            // font: { size: 18 },  
+            font: {
+              size: 16
+            },
             formatter: function (value, ctx) {
               const fullMoney = ctx.chart.data.datasets[0].data[ctx.dataIndex] as number
               const currentMoney = ctx.chart.data.datasets[1].data[ctx.dataIndex] as number
@@ -46,21 +70,6 @@ export class BarComponent implements OnChanges {
               }
               if (percent > 100) return '100 %'
               return `${percent.toFixed(2)} %`
-            },
-            // offset: 8,
-            font: { size: 14 },
-            color: 'white',
-            opacity: 1
-            // opacity: function (ctx) {
-            //   return ctx.active ? 1 : 0.5;
-            // }
-          },
-          value: {
-            align: 'top',
-            anchor: 'end',
-
-            formatter: function (value, ctx) {
-              return `${value.toLocaleString()} Bs.`;
             }
           }
         }

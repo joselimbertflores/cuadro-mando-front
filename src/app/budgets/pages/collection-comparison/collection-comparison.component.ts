@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import Swal from 'sweetalert2';
 import { EarningService } from '../../services/earning.service';
+import { MatBottomSheet } from '@angular/material/bottom-sheet';
+import { ComparisonEarningComponent } from '../../bottomSheets/comparison-earning/comparison-earning.component';
 
 interface lineChartData {
   datasets: {
@@ -23,7 +25,7 @@ export class CollectionComparisonComponent {
     labels: ['', 'ENERO', 'FEBRERO', 'MARZO', 'ABRIL', 'MAYO', 'JUNIO', 'JULIO', 'AGOSTO', 'SEPTIEMBRE', 'OCTUBRE', 'NOVIEMBRE', 'DICIEMBRE']
   }
 
-  constructor(private earningService: EarningService) {
+  constructor(private earningService: EarningService, private _bottomSheet: MatBottomSheet) {
 
   }
 
@@ -35,7 +37,7 @@ export class CollectionComparisonComponent {
       focusConfirm: false,
       confirmButtonText: 'ACEPTAR',
       preConfirm: () => {
-        if (!document.getElementById('year-input')) return
+        if (!document.getElementById('year-input')) return ''
         return (document.getElementById('year-input') as HTMLInputElement).value
       }
     })
@@ -73,6 +75,16 @@ export class CollectionComparisonComponent {
     this.dataSource = this.dataSource.filter(el => el.year != element.year)
     this.chartData.datasets = this.chartData.datasets.filter(el => el.label != element.year)
     this.chartData = { ...this.chartData }
+  }
+
+
+  add() {
+    const bottomSheetRef = this._bottomSheet.open(ComparisonEarningComponent);
+    bottomSheetRef.afterDismissed().subscribe((data: any) => {
+      if (data) {
+
+      }
+    });
   }
 
 

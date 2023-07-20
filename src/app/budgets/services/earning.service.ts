@@ -4,6 +4,7 @@ import { environment } from 'src/environments/environment.development';
 import { ComparisonEarningData, Earning, GroupedEarning, Projection } from '../interfaces/earning.model';
 import { map } from 'rxjs';
 import { EarningDto, ProjectionDto } from '../dtos/earning.dto';
+import { currentEarning } from '../interfaces/earning.interface';
 
 const baseUrl = environment.baseUrl
 @Injectable({
@@ -25,7 +26,7 @@ export class EarningService {
     return this.http.post<Projection>(`${baseUrl}/earnings/projection`, projection)
   }
   getCurrentEarning(date: Date) {
-    return this.http.get<GroupedEarning>(`${baseUrl}/earnings/${date.getTime()}`).pipe(
+    return this.http.get<currentEarning>(`${baseUrl}/earnings/${date.getTime()}`).pipe(
       map(resp => {
         return resp
       }))

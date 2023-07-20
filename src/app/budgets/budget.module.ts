@@ -17,6 +17,7 @@ import { ConfigDateComponent } from './bottomSheets/config-date/config-date.comp
 import { ComparationsComponent } from './pages/comparations/comparations.component';
 import { ProjectionComparisonComponent } from './projection-comparison/projection-comparison.component';
 import { DepartmentsComponent } from './pages/execution/departments/departments.component';
+import { ComparisonEarningComponent } from './bottomSheets/comparison-earning/comparison-earning.component';
 
 
 @NgModule({
@@ -31,7 +32,8 @@ import { DepartmentsComponent } from './pages/execution/departments/departments.
     ConfigDateComponent,
     ComparationsComponent,
     ProjectionComparisonComponent,
-    DepartmentsComponent
+    DepartmentsComponent,
+    ComparisonEarningComponent
   ],
   imports: [
     CommonModule,

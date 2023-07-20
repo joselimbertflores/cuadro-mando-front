@@ -1,26 +1,8 @@
 <p>
   <mat-toolbar>
-    <span>Estadística</span>
+    <span>INFORME GENERAL</span>
     <span class="example-spacer"></span>
-    <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
-      <mat-icon>question_mark</mat-icon>
-    </button>
-    <mat-menu #menu="matMenu">
-      <button mat-menu-item>
-        <mat-icon style="color: #D90429;">opacity</mat-icon>
-        <span>Malo</span>
-      </button>
-      <button mat-menu-item>
-        <mat-icon style="color: #F77F00;">opacity</mat-icon>
-        <span>Regural</span>
-      </button>
-      <button mat-menu-item>
-        <mat-icon style="color: #38B000;">opacity</mat-icon>
-        <span>Bueno </span>
-      </button>
-    </mat-menu>
-    <button (click)="openBottomSheet()" mat-icon-button class="example-icon"
-      aria-label="Example icon-button with share icon">
+    <button (click)="openBottomSheet()" mat-icon-button class="example-icon" aria-label="Example icon-button with share icon">
       <mat-icon>settings</mat-icon>
     </button>
   </mat-toolbar>
@@ -28,35 +10,37 @@
 <form [formGroup]="FormDates">
   <div class="container text-center">
     <h1 class="mt-6">GOBIERNO AUTONOMO MUNICIPAL DE SACABA</h1>
+    <ul class="list-group list-group-horizontal">
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        BUENO
+        <span style="background-color: #38B000;" class="color-box"></span>
+      </li>
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        REGULAR
+        <span style="background-color: #FFD60A;" class="color-box"></span>
+      </li>
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        MALO
+        <span style="background-color: #D90429;" class="color-box"></span>
+      </li>
+    </ul>
+
     <div class="row">
-      <div class="col-sm-6 mb-3">
+      <div *ngIf="earning" class="col-sm-6 mb-3">
         <div class="card shadow">
-          <h3 class="card-header">RECAUDACION AL: {{earning?.lastRecord?.date|date:'longDate'}}</h3>
+          <h3 class="card-header">RECAUDACION AL: {{earning.lastRecord.date|date:'longDate'}}</h3>
           <div class="card-body">
-            <app-gauge [chartData]="chartDataEarning"></app-gauge>
+            <app-gauge [gaugeChartData]="chartDataEarning"></app-gauge>
           </div>
           <ul class="list-group list-group-flush">
             <li class="list-group-item">
-              <ul class="list-group list-group-horizontal">
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                  Bueno
-                  <span style="background-color: #38B000;" class="color-box"></span>
-                </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                  Regular
-                  <span style="background-color: #FFD60A;" class="color-box"></span>
-                </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                  Malo
-                  <span style="background-color: #D90429;" class="color-box"></span>
-                </li>
-              </ul>
+              RECAUDADO: {{detailEarnin.earning |currency:"Bs."}}
             </li>
             <li class="list-group-item">
-              RECAUDADO: {{totalEarning.current|currency:"Bs."}}
+              PROYECTADO MES: {{ this.detailEarnin.monthProjection |currency:"Bs."}}
             </li>
             <li class="list-group-item">
-              PROYECTADO {{totalEarning.projection|currency:"Bs."}}
+              PROYECTADO AÑO: {{ this.detailEarnin.yearProjection|currency:"Bs."}}
             </li>
 
           </ul>
@@ -66,34 +50,18 @@
 
         </div>
       </div>
-      <div class="col-sm-6">
+      <div class="col-sm-6" *ngIf="execution">
         <div class="card shadow">
-          <h3 class="card-header">EJECUCION AL {{execution?.lastRecord?.date|date:'longDate'}}</h3>
+          <h3 class="card-header">EJECUCION AL {{execution.lastRecord.date|date:'longDate'}}</h3>
           <div class="card-body">
-            <app-gauge [chartData]="chartDataExecution"></app-gauge>
+            <app-gauge [gaugeChartData]="chartDataExecution"></app-gauge>
           </div>
           <ul class="list-group list-group-flush">
             <li class="list-group-item">
-              <ul class="list-group list-group-horizontal">
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                  Bueno
-                  <span style="background-color: #38B000;" class="color-box"></span>
-                </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                  Regular
-                  <span style="background-color: #FFD60A;" class="color-box"></span>
-                </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                  Malo
-                  <span style="background-color: #D90429;" class="color-box"></span>
-                </li>
-              </ul>
+              EJECUTADO: {{detailExecuted.executed|currency:"Bs."}}
             </li>
             <li class="list-group-item">
-              EJECUTADO: {{totalExecution.current|currency:"Bs."}}
-            </li>
-            <li class="list-group-item">
-              TOTAL: {{totalExecution.projection|currency:"Bs."}}
+              TOTAL: {{detailExecuted.projection|currency:"Bs."}}
             </li>
           </ul>
           <div class="card-footer">

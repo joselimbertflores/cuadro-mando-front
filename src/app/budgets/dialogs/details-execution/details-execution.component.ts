@@ -32,8 +32,8 @@ export class DetailsExecutionComponent {
     this.charData = {
       labels: labels,
       datasets: [
-        { data: ejecutado, label: 'Ejecutado' },
-        { data: vigente, label: 'Vigente' }
+        { data: vigente, label: 'Vigente' },
+        { data: ejecutado, label: 'Ejecutado' }
       ]
     }
   }

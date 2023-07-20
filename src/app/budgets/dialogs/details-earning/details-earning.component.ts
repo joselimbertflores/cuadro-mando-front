@@ -2,6 +2,7 @@ import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { ChartData } from 'chart.js';
 import { GroupedEarning } from '../../interfaces/earning.model';
+import { currentEarning } from '../../interfaces/earning.interface';
 
 @Component({
   selector: 'app-details-earning',
@@ -13,30 +14,15 @@ export class DetailsEarningComponent {
     labels: [],
     datasets: []
   }
-  constructor(@Inject(MAT_DIALOG_DATA) public data: GroupedEarning) {
+  constructor(@Inject(MAT_DIALOG_DATA) public data: currentEarning) {
     console.log(data);
   }
   ngAfterViewInit(): void {
-    const { _id, ...values } = this.data.earning
-    const projection = [0, 0, 0, 0]
-    this.data.projection.months.forEach(el => {
-      projection[0] = projection[0] + el.ACTIVIDADES
-      projection[1] = projection[1] + el.VEHICULOS
-      projection[2] = projection[2] + el.TASAS
-      projection[3] = projection[3] + el.INMUEBLES
-    })
-    const earning = {
-      ACTIVIDADES: values.ACTIVIDADES,
-      VEHICULOS: values.VEHICULOS,
-      TASAS: values.TASAS,
-      INMUEBLES: values.INMUEBLES
-    }
-
     this.charData = {
-      labels: Object.keys(values),
+      labels: ['INMUEBLES', 'VEHICULOS', 'TASAS', 'ACTIVIDADES'],
       datasets: [
-        { data: Object.values(projection), label: 'Proyectado' },
-        { data: Object.values(earning), label: 'Recaudado' },
+        { data: [this.data.yearProjection.INMUEBLES, this.data.yearProjection.VEHICULOS, this.data.yearProjection.TASAS, this.data.yearProjection.ACTIVIDADES], label: 'Recaudado' },
+        { data: [this.data.earning.INMUEBLES, this.data.earning.VEHICULOS, this.data.earning.TASAS, this.data.earning.ACTIVIDADES], label: 'Proyectado' },
       ]
     }
   }

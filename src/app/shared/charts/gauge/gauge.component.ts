@@ -9,6 +9,7 @@ import {
   ApexLegend,
   ApexFill
 } from "ng-apexcharts";
+import { GaugeChartData } from '../interfaces/gauge-chart.interface';
 
 export type ChartOptions = {
   series: ApexNonAxisChartSeries;
@@ -29,7 +30,7 @@ export type ChartOptions = {
 })
 export class GaugeComponent implements OnChanges {
   @ViewChild("chart") chart: ChartComponent | undefined;
-  @Input() chartData: { data: number, label: string } = { data: 1, label: '' }
+  @Input() gaugeChartData: GaugeChartData = { data: 0, label: '', color: '' }
   public chartOptions: Partial<ChartOptions>;
 
   constructor() {
@@ -37,11 +38,14 @@ export class GaugeComponent implements OnChanges {
       series: [],
       labels: [],
       chart: {
-        // height: 600,
+        height: 450,
         type: "radialBar",
       },
       plotOptions: {
         radialBar: {
+          hollow: {
+            size: '60%',
+          },
           dataLabels: {
             name: {
               fontSize: "20px"
@@ -53,22 +57,29 @@ export class GaugeComponent implements OnChanges {
         }
       },
       fill: {
-        colors: [function ({ value, seriesIndex, dataPointIndex }: any) {
-          if (value < 25) {
-            return '#D90429'
-          }
-          else if (value >= 25 && value < 60)
-            return '#FFD60A'
-          else if (value >= 60 && value < 90)
-            return '#38B000'
-          else return '#4361EE'
-        }]
+        colors: ['']
       },
     };
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    this.chartOptions.series = [parseFloat(this.chartData.data.toFixed(2))]
-    this.chartOptions.labels = [this.chartData.label]
+    this.chartOptions.series = [parseFloat(this.gaugeChartData.data.toFixed(2))]
+    this.chartOptions.labels = [this.gaugeChartData.label.toUpperCase()]
+    this.chartOptions.fill = {
+      colors: [this.gaugeChartData.color ? this.gaugeChartData.color : '']
+    }
   }
+  // dinamicColor
+  // fill: {
+  //   colors: [function ({ value, seriesIndex, dataPointIndex }: any) {
+  //     if (value < 25) {
+  //       return '#D90429'
+  //     }
+  //     else if (value >= 25 && value < 60)
+  //       return '#FFD60A'
+  //     else if (value >= 60 && value < 90)
+  //       return '#38B000'
+  //     else return '#4361EE'
+  //   }]
+  // },
 }

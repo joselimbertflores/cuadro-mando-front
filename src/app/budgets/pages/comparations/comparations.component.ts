@@ -45,14 +45,14 @@ export class ComparationsComponent {
       this.earingService.getCurrentEarning(this.date1),
       this.earingService.getCurrentEarning(this.date2)
     ]).subscribe(data => {
-      this.chartData1 = {
-        data: this.createData(data[0]),
-        label: `${this.date1.getFullYear()}`
-      }
-      this.chartData2 = {
-        data: this.createData(data[1]),
-        label: `${this.date2.getFullYear()}`
-      }
+      // this.chartData1 = {
+      //   data: this.createData(data[0]),
+      //   label: `${this.date1.getFullYear()}`
+      // }
+      // this.chartData2 = {
+      //   data: this.createData(data[1]),
+      //   label: `${this.date2.getFullYear()}`
+      // }
       this.chartData1 = { ...this.chartData1 }
       this.chartData2 = { ...this.chartData2 }
       this.data[0] = data[0].earning

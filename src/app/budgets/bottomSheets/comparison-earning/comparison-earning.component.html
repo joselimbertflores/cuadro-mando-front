@@ -1,0 +1,16 @@
+<div class="container-fluid">
+    <h2>AGREGAR COMPARACION</h2>
+    <div class="row g-2">
+        <mat-form-field>
+            <mat-label>Seleccione la tipo dato</mat-label>
+            <mat-select [(ngModel)]="type">
+                <mat-option>PROYECCION</mat-option>
+                <mat-option>RECAUDACION</mat-option>
+            </mat-select>
+        </mat-form-field>
+        <input type="number" min="1900" max="2099" step="1" [value]="year" />
+    </div>
+    <div class="row mt-4">
+        <button (click)="save()" mat-raised-button color="primary">ACEPTAR</button>
+    </div>
+</div>
