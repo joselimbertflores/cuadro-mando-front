@@ -1,8 +1,8 @@
 import { Component, Input, OnChanges, SimpleChanges, ViewChild } from '@angular/core';
 import { ChartConfiguration, Chart } from 'chart.js';
 import { BaseChartDirective } from 'ng2-charts';
-import ChartDataLabels from 'chartjs-plugin-datalabels';
-Chart.register(ChartDataLabels);
+// import ChartDataLabels from 'chartjs-plugin-datalabels';
+// Chart.register(ChartDataLabels);
 @Component({
   selector: 'app-line',
   templateUrl: './line.component.html',
@@ -19,7 +19,7 @@ export class LineComponent implements OnChanges {
     responsive: true,
     elements: {
       line: {
-        tension: 0.1
+        tension: 0.3
       }
     },
     plugins: {
@@ -28,9 +28,8 @@ export class LineComponent implements OnChanges {
           weight: 'bold'
         },
         formatter: function (value: number, context) {
-          return `${value.toLocaleString()} Bs.`;
-        },
-        // padding: 6
+          return ``;
+        }
       }
     },
     maintainAspectRatio: false,

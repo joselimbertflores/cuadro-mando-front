@@ -14,11 +14,13 @@ export class ComparationsComponent {
   data: any[] = []
   chartData1 = {
     data: 0,
-    label: `${this.date1.getFullYear()}`
+    label: `${this.date1.getFullYear()}`,
+    color: ''
   }
   chartData2 = {
     data: 0,
-    label: `${this.date2.getFullYear()}`
+    label: `${this.date2.getFullYear()}`,
+    color: ''
   }
 
   total1: {
@@ -45,14 +47,28 @@ export class ComparationsComponent {
       this.earingService.getCurrentEarning(this.date1),
       this.earingService.getCurrentEarning(this.date2)
     ]).subscribe(data => {
-      // this.chartData1 = {
-      //   data: this.createData(data[0]),
-      //   label: `${this.date1.getFullYear()}`
-      // }
-      // this.chartData2 = {
-      //   data: this.createData(data[1]),
-      //   label: `${this.date2.getFullYear()}`
-      // }
+      const collection = Object.values(data[0].earning).reduce((accumulator, currentValue) => {
+        return accumulator + currentValue;
+      }, 0);
+      const projection = Object.values(data[0].yearProjection).reduce((accumulator, currentValue) => {
+        return accumulator + currentValue;
+      }, 0);
+      const collection1 = Object.values(data[1].earning).reduce((accumulator, currentValue) => {
+        return accumulator + currentValue;
+      }, 0);
+      const projection2 = Object.values(data[1].yearProjection).reduce((accumulator, currentValue) => {
+        return accumulator + currentValue;
+      }, 0);
+      this.chartData1 = {
+        data: collection * 100 / projection,
+        label: `${this.date1.getFullYear()}`,
+        color: '#FFCA3A'
+      }
+      this.chartData2 = {
+        data: collection1 / projection2 * 100,
+        label: `${this.date2.getFullYear()}`,
+        color: '#FFCA3A'
+      }
       this.chartData1 = { ...this.chartData1 }
       this.chartData2 = { ...this.chartData2 }
       this.data[0] = data[0].earning
@@ -80,6 +96,7 @@ export class ComparationsComponent {
       current: collection
     }
     return parseFloat((collection * 100 / projection).toFixed(2))
+
   }
 
   compare(data1: number, data2: number) {

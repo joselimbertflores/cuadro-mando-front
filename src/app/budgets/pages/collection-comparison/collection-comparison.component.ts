@@ -78,14 +78,7 @@ export class CollectionComparisonComponent {
   }
 
 
-  add() {
-    const bottomSheetRef = this._bottomSheet.open(ComparisonEarningComponent);
-    bottomSheetRef.afterDismissed().subscribe((data: any) => {
-      if (data) {
-
-      }
-    });
-  }
+  
 
 
 }

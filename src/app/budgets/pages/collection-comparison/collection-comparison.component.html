@@ -1,24 +1,14 @@
 <mat-toolbar>
-    <span>Historial</span>
+    <span>HISTORICOS</span>
     <span class="toolbar-spacer"></span>
-    <button (click)="add()" mat-icon-button class="example-icon" aria-label="Example icon-button with share icon">
+    <button (click)="addData()" mat-icon-button class="example-icon" aria-label="Example icon-button with share icon">
         <mat-icon>add</mat-icon>
     </button>
 </mat-toolbar>
 <div class="container-fluid mt-2">
-    <div class="row g-2">
-        <div class="col-sm-8">
-            <div class="p-3 border shadow-lg p-3 mb-2 bg-white rounded">
-                <app-line [lineChartData]="chartData"></app-line>
-            </div>
-        </div>
-        <div class="col-sm-4">
-            <div class="p-3 border shadow-lg p-3 mb-5 bg-white rounded">Custom column padding</div>
-        </div>
-    </div>
-    <!-- <div class="row mb-5">
+    <div class="row mb-5">
         <div class="col-sm-12  shadow-lg p-3 mb-4 bg-body-tertiary rounded">
-            
+            <app-line [lineChartData]="chartData"></app-line>
         </div>
 
         <div class="col-sm-12" *ngIf="dataSource.length>0">
@@ -57,6 +47,6 @@
                 <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
             </table>
         </div>
-    </div> -->
+    </div>
 
 </div>
