@@ -27,7 +27,6 @@
                         <td>{{item.presupVig|currency:'Bs.'}}</td>
                         <td>{{item.ejecutado|currency:'Bs.'}}</td>
                         <td style="width: 15%;">    
-
                             <div class="progress" style="height: 20px;">
                                 <div class="progress-bar" role="progressbar"
                                     [class]="getPercent(item.ejecutado, item.presupVig).progressClass"
@@ -37,8 +36,6 @@
                                 </div>
                             </div>
                         </td>
-
-
                     </tr>
                 </tbody>
             </table>

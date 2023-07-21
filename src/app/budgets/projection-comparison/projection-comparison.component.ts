@@ -21,7 +21,9 @@ export class ProjectionComparisonComponent {
     datasets: [],
     labels: ['ENERO', 'FEBRERO', 'MARZO', 'ABRIL', 'MAYO', 'JUNIO', 'JULIO', 'AGOSTO', 'SEPTIEMBRE', 'OCTUBRE', 'NOVIEMBRE', 'DICIEMBRE']
   }
-  constructor(private earingService: EarningService) { }
+  constructor(private earingService: EarningService) {
+    this.getCompartion()
+  }
 
   getCompartion() {
     this.earingService.getComparisonProjection(new Date(this.date.getFullYear(), 0, 1)).subscribe(data => {
@@ -41,7 +43,11 @@ export class ProjectionComparisonComponent {
         fill: false,
         data: projection
       })
+      data.earning = data.earning.sort(function (a, b) {
+        return a._id - b._id;
+      });
       const earning = data.earning.map(el => el.ACTIVIDADES + el.INMUEBLES + el.TASAS + el.VEHICULOS)
+      console.log(earning);
       this.charData.datasets.push({
         label: 'RECAUDACION',
         fill: false,

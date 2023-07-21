@@ -26,17 +26,9 @@ export class DepartmentsComponent {
   constructor(private executionService: ExecutionService) {
     this.executionService.getExecutionByDepartments(this.date).subscribe(data => {
       this.execution = data
-      console.log(data);
       const values: number[] = []
       const labels: string[] = []
       const projections: number[] = []
-      // data[0] = data.find(el => el._id === 'SMFA')!
-      // data[1] = data.find(el => el._id === 'SMIS')!
-      // data[2] = data.find(el => el._id === 'CM')!
-      // data[3] = data.find(el => el._id === 'SMPDT')!
-      // data[4] = data.find(el => el._id === 'SMFA')!
-      // data[5] = data.find(el => el._id === 'SMFA')!
-      // data[5] = data.find(el => el._id === 'SMFA')!
       data.forEach(el => {
         values.push(el.presupuesto_vigente)
         labels.push(el._id)

@@ -21,8 +21,8 @@ export class DetailsEarningComponent {
     this.charData = {
       labels: ['INMUEBLES', 'VEHICULOS', 'TASAS', 'ACTIVIDADES'],
       datasets: [
-        { data: [this.data.yearProjection.INMUEBLES, this.data.yearProjection.VEHICULOS, this.data.yearProjection.TASAS, this.data.yearProjection.ACTIVIDADES], label: 'Recaudado' },
-        { data: [this.data.earning.INMUEBLES, this.data.earning.VEHICULOS, this.data.earning.TASAS, this.data.earning.ACTIVIDADES], label: 'Proyectado' },
+        { data: [this.data.yearProjection.INMUEBLES, this.data.yearProjection.VEHICULOS, this.data.yearProjection.TASAS, this.data.yearProjection.ACTIVIDADES], label: 'Proyectado' },
+        { data: [this.data.earning.INMUEBLES, this.data.earning.VEHICULOS, this.data.earning.TASAS, this.data.earning.ACTIVIDADES], label: 'Recaudado' },
       ]
     }
   }
