@@ -1,14 +1,29 @@
 <div class="example-container" [class.example-is-mobile]="mobileQuery.matches">
-  <mat-toolbar style="background-color: #33415C; color: white;" class="example-toolbar">
-    <button (click)="snav.toggle()" mat-icon-button class="example-icon"
-      aria-label="Example icon-button with menu icon">
+  <mat-toolbar
+    style="background-color: #33415c; color: white"
+    class="example-toolbar"
+  >
+    <button
+      (click)="snav.toggle()"
+      mat-icon-button
+      class="example-icon"
+      aria-label="Example icon-button with menu icon"
+    >
       <mat-icon>menu</mat-icon>
     </button>
     <span>GAMS</span>
   </mat-toolbar>
-  <mat-sidenav-container class="example-sidenav-container" [style.marginTop.px]="mobileQuery.matches ? 56 : 0">
-    <mat-sidenav #snav [mode]="mobileQuery.matches ? 'over' : 'side'" [fixedInViewport]="mobileQuery.matches"
-      fixedTopGap="56" [opened]="true">
+  <mat-sidenav-container
+    class="example-sidenav-container"
+    [style.marginTop.px]="mobileQuery.matches ? 56 : 0"
+  >
+    <mat-sidenav
+      #snav
+      [mode]="mobileQuery.matches ? 'over' : 'side'"
+      [fixedInViewport]="mobileQuery.matches"
+      fixedTopGap="56"
+      [opened]="true"
+    >
       <mat-nav-list>
         <mat-list-item [routerLink]="'budgets/dashboard'">
           <mat-icon matListItemIcon>analytics</mat-icon>
@@ -33,6 +48,10 @@
         <mat-list-item [routerLink]="'budgets/records'">
           <mat-icon matListItemIcon>list_alt</mat-icon>
           <span matListItemTitle>Registros</span>
+        </mat-list-item>
+        <mat-list-item [routerLink]="'admin/users'">
+          <mat-icon matListItemIcon>list_alt</mat-icon>
+          <span matListItemTitle>Users</span>
         </mat-list-item>
       </mat-nav-list>
     </mat-sidenav>

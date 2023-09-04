@@ -9,13 +9,11 @@ import { MaterialModule } from './material/material.module';
 import { HttpClientModule } from '@angular/common/http';
 import { BudgetModule } from './budgets/budget.module';
 import { registerLocaleData } from '@angular/common';
-import localEs from '@angular/common/locales/es'
+import localEs from '@angular/common/locales/es';
+import { AdministrationModule } from './admin/administration.module';
 registerLocaleData(localEs, 'es');
 @NgModule({
-  declarations: [
-    AppComponent,
-    HomeComponent
-  ],
+  declarations: [AppComponent, HomeComponent],
   imports: [
     BrowserModule,
     AppRoutingModule,
@@ -24,10 +22,9 @@ registerLocaleData(localEs, 'es');
     MaterialModule,
     HttpClientModule,
     BudgetModule,
+    AdministrationModule,
   ],
-  providers: [
-    { provide: LOCALE_ID, useValue: 'es' }
-  ],
-  bootstrap: [AppComponent]
+  providers: [{ provide: LOCALE_ID, useValue: 'es' }],
+  bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}

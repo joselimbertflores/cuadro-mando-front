@@ -5,19 +5,27 @@ import { HomeComponent } from './home/home.component';
 const routes: Routes = [
   { path: '', redirectTo: '/budgets/dashboard', pathMatch: 'full' },
   {
-    path: '', component: HomeComponent, children: [
+    path: '',
+    component: HomeComponent,
+    children: [
       {
         path: 'budgets',
-        loadChildren: () => import('./budgets/budget.module').then(m => m.BudgetModule)
-      }
-    ]
+        loadChildren: () =>
+          import('./budgets/budget.module').then((m) => m.BudgetModule),
+      },
+      {
+        path: 'admin',
+        loadChildren: () =>
+          import('./admin/administration.module').then(
+            (m) => m.AdministrationModule
+          ),
+      },
+    ],
   },
 ];
 
 @NgModule({
-  imports: [
-    RouterModule.forRoot(routes)
-  ],
-  exports: [RouterModule]
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}
