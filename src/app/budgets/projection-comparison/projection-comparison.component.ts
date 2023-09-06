@@ -12,7 +12,7 @@ interface lineChartData {
 @Component({
   selector: 'app-projection-comparison',
   templateUrl: './projection-comparison.component.html',
-  styleUrls: ['./projection-comparison.component.css']
+  styleUrls: ['./projection-comparison.component.scss']
 })
 export class ProjectionComparisonComponent {
   date = new Date()

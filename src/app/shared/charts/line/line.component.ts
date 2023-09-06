@@ -6,7 +6,7 @@ import { BaseChartDirective } from 'ng2-charts';
 @Component({
   selector: 'app-line',
   templateUrl: './line.component.html',
-  styleUrls: ['./line.component.css']
+  styleUrls: ['./line.component.scss']
 })
 export class LineComponent implements OnChanges {
   @ViewChild(BaseChartDirective) chart?: BaseChartDirective;

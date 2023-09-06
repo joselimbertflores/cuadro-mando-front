@@ -6,7 +6,7 @@ Chart.register(ChartDataLabels);
 @Component({
   selector: 'app-bar',
   templateUrl: './bar.component.html',
-  styleUrls: ['./bar.component.css']
+  styleUrls: ['./bar.component.scss']
 })
 export class BarComponent implements OnChanges {
   @Input() public barChartData: ChartData<'bar'> = {

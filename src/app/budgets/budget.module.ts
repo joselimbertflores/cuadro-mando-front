@@ -19,7 +19,6 @@ import { ProjectionComparisonComponent } from './projection-comparison/projectio
 import { DepartmentsComponent } from './pages/execution/departments/departments.component';
 import { ComparisonEarningComponent } from './bottomSheets/comparison-earning/comparison-earning.component';
 
-
 @NgModule({
   declarations: [
     DashboardComponent,
@@ -33,7 +32,7 @@ import { ComparisonEarningComponent } from './bottomSheets/comparison-earning/co
     ComparationsComponent,
     ProjectionComparisonComponent,
     DepartmentsComponent,
-    ComparisonEarningComponent
+    ComparisonEarningComponent,
   ],
   imports: [
     CommonModule,
@@ -43,7 +42,7 @@ import { ComparisonEarningComponent } from './bottomSheets/comparison-earning/co
     SharedModule,
     FormsModule,
     ReactiveFormsModule,
-    NgApexchartsModule
-  ]
+    NgApexchartsModule,
+  ],
 })
-export class BudgetModule { }
+export class BudgetModule {}

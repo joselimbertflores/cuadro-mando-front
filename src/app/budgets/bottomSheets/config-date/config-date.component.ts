@@ -4,7 +4,7 @@ import { MAT_BOTTOM_SHEET_DATA, MatBottomSheetRef } from '@angular/material/bott
 @Component({
   selector: 'app-config-date',
   templateUrl: './config-date.component.html',
-  styleUrls: ['./config-date.component.css']
+  styleUrls: ['./config-date.component.scss']
 })
 export class ConfigDateComponent {
   dateEarning: Date = new Date()

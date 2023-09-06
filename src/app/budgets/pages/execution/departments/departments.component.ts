@@ -9,7 +9,7 @@ import { BarChartData } from 'src/app/shared/charts/interfaces/bar-chart.interfa
 @Component({
   selector: 'app-departments',
   templateUrl: './departments.component.html',
-  styleUrls: ['./departments.component.css'],
+  styleUrls: ['./departments.component.scss'],
   animations: [
     fadeInUpOnEnterAnimation({ duration: 1000 })
   ]

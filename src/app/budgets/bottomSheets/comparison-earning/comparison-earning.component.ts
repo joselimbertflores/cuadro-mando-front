@@ -4,7 +4,7 @@ import { MAT_BOTTOM_SHEET_DATA, MatBottomSheetRef } from '@angular/material/bott
 @Component({
   selector: 'app-comparison-earning',
   templateUrl: './comparison-earning.component.html',
-  styleUrls: ['./comparison-earning.component.css']
+  styleUrls: ['./comparison-earning.component.scss']
 })
 export class ComparisonEarningComponent {
   year = new Date().getFullYear()

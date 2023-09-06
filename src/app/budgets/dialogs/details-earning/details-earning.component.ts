@@ -7,7 +7,7 @@ import { currentEarning } from '../../interfaces/earning.interface';
 @Component({
   selector: 'app-details-earning',
   templateUrl: './details-earning.component.html',
-  styleUrls: ['./details-earning.component.css']
+  styleUrls: ['./details-earning.component.scss']
 })
 export class DetailsEarningComponent {
   charData: ChartData<'bar'> = {

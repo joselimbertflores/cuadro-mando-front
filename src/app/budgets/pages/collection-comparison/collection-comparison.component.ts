@@ -15,7 +15,7 @@ interface lineChartData {
 @Component({
   selector: 'app-collection-comparison',
   templateUrl: './collection-comparison.component.html',
-  styleUrls: ['./collection-comparison.component.css']
+  styleUrls: ['./collection-comparison.component.scss']
 })
 export class CollectionComparisonComponent {
   displayedColumns: string[] = ['number', 'year', 'total', 'options'];

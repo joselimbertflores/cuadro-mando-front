@@ -26,7 +26,7 @@ export type ChartOptions = {
 @Component({
   selector: 'app-gauge',
   templateUrl: './gauge.component.html',
-  styleUrls: ['./gauge.component.css']
+  styleUrls: ['./gauge.component.scss']
 })
 export class GaugeComponent implements OnChanges {
   @ViewChild("chart") chart: ChartComponent | undefined;

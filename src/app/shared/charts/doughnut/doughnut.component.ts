@@ -7,7 +7,7 @@ Chart.register(ChartDataLabels);
 @Component({
   selector: 'app-doughnut',
   templateUrl: './doughnut.component.html',
-  styleUrls: ['./doughnut.component.css']
+  styleUrls: ['./doughnut.component.scss']
 })
 export class DoughnutComponent implements OnChanges {
   @ViewChild(BaseChartDirective) chart: BaseChartDirective | undefined;

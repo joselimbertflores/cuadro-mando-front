@@ -6,7 +6,7 @@ import { GroupedExecution } from '../../interfaces/execution.model';
 @Component({
   selector: 'app-details-execution',
   templateUrl: './details-execution.component.html',
-  styleUrls: ['./details-execution.component.css']
+  styleUrls: ['./details-execution.component.scss']
 })
 export class DetailsExecutionComponent {
 

@@ -6,7 +6,7 @@ import { GroupedEarning } from '../../interfaces/earning.model';
 @Component({
   selector: 'app-comparations',
   templateUrl: './comparations.component.html',
-  styleUrls: ['./comparations.component.css']
+  styleUrls: ['./comparations.component.scss']
 })
 export class ComparationsComponent {
   date1 = new Date()

@@ -11,6 +11,7 @@ import { BudgetModule } from './budgets/budget.module';
 import { registerLocaleData } from '@angular/common';
 import localEs from '@angular/common/locales/es';
 import { AdministrationModule } from './admin/administration.module';
+import { AppLayoutModule } from './layout/app.layout.module';
 registerLocaleData(localEs, 'es');
 @NgModule({
   declarations: [AppComponent, HomeComponent],
@@ -23,6 +24,7 @@ registerLocaleData(localEs, 'es');
     HttpClientModule,
     BudgetModule,
     AdministrationModule,
+    AppLayoutModule,
   ],
   providers: [{ provide: LOCALE_ID, useValue: 'es' }],
   bootstrap: [AppComponent],

@@ -1,12 +1,13 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { HomeComponent } from './home/home.component';
+import { AppLayoutComponent } from './layout/app.layout.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/budgets/dashboard', pathMatch: 'full' },
   {
     path: '',
-    component: HomeComponent,
+    component: AppLayoutComponent,
     children: [
       {
         path: 'budgets',

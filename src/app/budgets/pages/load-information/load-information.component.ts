@@ -12,7 +12,7 @@ import { EarningService } from '../../services/earning.service';
 @Component({
   selector: 'app-load-information',
   templateUrl: './load-information.component.html',
-  styleUrls: ['./load-information.component.css']
+  styleUrls: ['./load-information.component.scss']
 })
 export class LoadInformationComponent {
 
