@@ -1,5 +1,11 @@
-<div class="chart-container" style="position: relative; height:40vh; width:60vw">
-  <canvas baseChart [data]="barChartData" [labels]="barChartLabels" (chartClick)="chartClicked($event)"
-    [options]="barChartOptions" [type]="'bar'">
+<div class="chart-container" style="position: relative; height: 40vh">
+  <canvas
+    baseChart
+    [data]="barChartData"
+    [labels]="barChartLabels"
+    (chartClick)="chartClicked($event)"
+    [options]="barChartOptions"
+    [type]="'bar'"
+  >
   </canvas>
 </div>

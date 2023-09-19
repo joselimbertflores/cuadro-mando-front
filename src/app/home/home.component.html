@@ -12,6 +12,20 @@
       <mat-icon>menu</mat-icon>
     </button>
     <span>GAMS</span>
+    <span class="example-spacer"></span>
+    <button
+      mat-icon-button
+      [matMenuTriggerFor]="menu"
+      aria-label="Example icon-button with a menu"
+    >
+      <mat-icon>account_circle</mat-icon>
+    </button>
+    <mat-menu #menu="matMenu">
+      <button (click)="logout()" mat-menu-item>
+        <mat-icon>logout</mat-icon>
+        <span>Cerrar cesion</span>
+      </button>
+    </mat-menu>
   </mat-toolbar>
   <mat-sidenav-container
     class="example-sidenav-container"
@@ -28,6 +42,10 @@
         <mat-list-item [routerLink]="'budgets/dashboard'">
           <mat-icon matListItemIcon>analytics</mat-icon>
           <span matListItemTitle>Estadisticas</span>
+        </mat-list-item>
+        <mat-list-item [routerLink]="'budgets/execution'">
+          <mat-icon matListItemIcon>payments</mat-icon>
+          <span matListItemTitle>Ejecucion</span>
         </mat-list-item>
         <mat-list-item [routerLink]="'budgets/history'">
           <mat-icon matListItemIcon>checklist</mat-icon>
@@ -48,6 +66,10 @@
         <mat-list-item [routerLink]="'budgets/records'">
           <mat-icon matListItemIcon>list_alt</mat-icon>
           <span matListItemTitle>Registros</span>
+        </mat-list-item>
+        <mat-list-item [routerLink]="'budgets/collection-records'">
+          <mat-icon matListItemIcon>list_alt</mat-icon>
+          <span matListItemTitle>Registros recaudacion</span>
         </mat-list-item>
         <mat-list-item [routerLink]="'admin/users'">
           <mat-icon matListItemIcon>list_alt</mat-icon>

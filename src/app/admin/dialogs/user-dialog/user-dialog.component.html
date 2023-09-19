@@ -1,0 +1,78 @@
+<h2 mat-dialog-title>CREAR USUARIO</h2>
+<mat-dialog-content>
+  <form [formGroup]="FormUser">
+    <div class="container">
+      <div class="row">
+        <div class="col-sm-7">
+          <div class="row">
+            <mat-form-field class="example-full-width">
+              <mat-label>Nombre completo</mat-label>
+              <input
+                formControlName="fullname"
+                matInput
+                placeholder="Nombre del funcionario"
+                (keyup)="generateCredentials()"
+              />
+            </mat-form-field>
+          </div>
+          <div class="row">
+            <mat-form-field class="example-full-width">
+              <mat-label>Nombre de usuario</mat-label>
+              <input
+                formControlName="login"
+                matInput
+                placeholder="Nombre para ingreso"
+              />
+            </mat-form-field>
+          </div>
+          <div class="row">
+            <mat-form-field>
+              <mat-label>{{
+                data ? "Nueva contraseña" : "Contraseña"
+              }}</mat-label>
+              <input
+                formControlName="password"
+                matInput
+                [type]="hidePassword ? 'password' : 'text'"
+              />
+              <button
+                mat-icon-button
+                matSuffix
+                (click)="hidePassword = !hidePassword"
+                [attr.aria-label]="'Hide password'"
+                [attr.aria-pressed]="hidePassword"
+              >
+                <mat-icon>{{
+                  hidePassword ? "visibility_off" : "visibility"
+                }}</mat-icon>
+              </button>
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="col-sm-5">
+          <section class="example-section">
+            <p *ngFor="let item of roles; let i = index">
+              <mat-checkbox
+                (change)="onCheckboxChange($event)"
+                [value]="item.value"
+                [checked]="item.selected"
+              >
+                {{ item.name }}
+              </mat-checkbox>
+            </p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancelar</button>
+  <button
+    mat-button
+    [disabled]="FormUser.invalid || selectedRoles.length === 0"
+    (click)="save()"
+  >
+    Aceptar
+  </button>
+</mat-dialog-actions>

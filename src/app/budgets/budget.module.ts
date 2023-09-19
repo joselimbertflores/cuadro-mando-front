@@ -16,8 +16,12 @@ import { CollectionComparisonComponent } from './pages/collection-comparison/col
 import { ConfigDateComponent } from './bottomSheets/config-date/config-date.component';
 import { ComparationsComponent } from './pages/comparations/comparations.component';
 import { ProjectionComparisonComponent } from './projection-comparison/projection-comparison.component';
-import { DepartmentsComponent } from './pages/execution/departments/departments.component';
+import { ExecutionDepartmentsComponent } from './pages/execution-departments/execution-departments.component';
 import { ComparisonEarningComponent } from './bottomSheets/comparison-earning/comparison-earning.component';
+import { ExecutionComponent } from './pages/execution/execution.component';
+import { ExecutionRegisterDialogComponent } from './dialogs/execution-register-dialog/execution-register-dialog.component';
+import { CurrencyMaskModule } from 'ng2-currency-mask';
+import { CollectionRecordsComponent } from './pages/collection-records/collection-records.component';
 
 @NgModule({
   declarations: [
@@ -31,8 +35,11 @@ import { ComparisonEarningComponent } from './bottomSheets/comparison-earning/co
     ConfigDateComponent,
     ComparationsComponent,
     ProjectionComparisonComponent,
-    DepartmentsComponent,
+    ExecutionDepartmentsComponent,
     ComparisonEarningComponent,
+    ExecutionComponent,
+    ExecutionRegisterDialogComponent,
+    CollectionRecordsComponent,
   ],
   imports: [
     CommonModule,
@@ -43,6 +50,7 @@ import { ComparisonEarningComponent } from './bottomSheets/comparison-earning/co
     FormsModule,
     ReactiveFormsModule,
     NgApexchartsModule,
+    CurrencyMaskModule
   ],
 })
 export class BudgetModule {}

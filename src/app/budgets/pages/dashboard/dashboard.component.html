@@ -1,71 +1,99 @@
-<p>
-  <mat-toolbar>
-    <span>INFORME GENERAL</span>
-    <span class="example-spacer"></span>
-    <button (click)="openBottomSheet()" mat-icon-button class="example-icon" aria-label="Example icon-button with share icon">
-      <mat-icon>settings</mat-icon>
-    </button>
-  </mat-toolbar>
-</p>
-<form [formGroup]="FormDates">
-  <div class="container text-center">
+<div class="container mt-4 text-center animate__animated animate__fadeIn">
+  <form [formGroup]="FormDates">
     <h1 class="mt-6">GOBIERNO AUTONOMO MUNICIPAL DE SACABA</h1>
     <ul class="list-group list-group-horizontal">
-      <li class="list-group-item d-flex justify-content-between align-items-center">
+      <li
+        class="list-group-item d-flex justify-content-between align-items-center"
+      >
         BUENO
-        <span style="background-color: #38B000;" class="color-box"></span>
+        <span style="background-color: #38b000" class="color-box"></span>
       </li>
-      <li class="list-group-item d-flex justify-content-between align-items-center">
+      <li
+        class="list-group-item d-flex justify-content-between align-items-center"
+      >
         REGULAR
-        <span style="background-color: #FFD60A;" class="color-box"></span>
+        <span style="background-color: #ffd60a" class="color-box"></span>
       </li>
-      <li class="list-group-item d-flex justify-content-between align-items-center">
+      <li
+        class="list-group-item d-flex justify-content-between align-items-center"
+      >
         MALO
-        <span style="background-color: #D90429;" class="color-box"></span>
+        <span style="background-color: #d90429" class="color-box"></span>
       </li>
     </ul>
 
     <div class="row">
       <div *ngIf="earning" class="col-sm-6 mb-3">
+        <mat-form-field>
+          <mat-label>RECAUDACION AL</mat-label>
+          <input
+            matInput
+            formControlName="earningDate"
+            [matDatepicker]="picker"
+            (dateChange)="getCollection()"
+            readonly
+          />
+          <mat-datepicker-toggle
+            matIconSuffix
+            [for]="picker"
+          ></mat-datepicker-toggle>
+          <mat-datepicker touchUi #picker></mat-datepicker>
+        </mat-form-field>
         <div class="card shadow">
-          <h3 class="card-header">RECAUDACION AL: {{earning.lastRecord.date|date:'longDate'}}</h3>
           <div class="card-body">
             <app-gauge [gaugeChartData]="chartDataEarning"></app-gauge>
           </div>
           <ul class="list-group list-group-flush">
             <li class="list-group-item">
-              RECAUDADO: {{detailEarnin.earning |currency:"Bs."}}
+              RECAUDADO: {{ detailEarnin.earning | currency : "Bs." }}
             </li>
             <li class="list-group-item">
-              PROYECTADO: {{ this.detailEarnin.yearProjection|currency:"Bs."}}
+              PROYECTADO:
+              {{ this.detailEarnin.yearProjection | currency : "Bs." }}
             </li>
-
           </ul>
-          <div class="card-footer">
-            <button mat-raised-button color="primary" (click)="viewDetailsEarning()">VER MAS</button>
+          <div class="card-footer d-flex justify-content-center">
+            <button mat-icon-button (click)="viewDetailsEarning()">
+              <mat-icon>lists</mat-icon>
+            </button>
           </div>
-
         </div>
       </div>
       <div class="col-sm-6" *ngIf="execution">
+        <mat-form-field>
+          <mat-label>EJECUCION AL</mat-label>
+          <input
+            matInput
+            formControlName="executionDate"
+            [matDatepicker]="pickerExecution"
+            (dateChange)="getExecution()"
+            readonly
+          />
+          <mat-datepicker-toggle
+            matIconSuffix
+            [for]="pickerExecution"
+          ></mat-datepicker-toggle>
+          <mat-datepicker touchUi #pickerExecution></mat-datepicker>
+        </mat-form-field>
         <div class="card shadow">
-          <h3 class="card-header">EJECUCION AL {{execution.lastRecord.date|date:'longDate'}}</h3>
           <div class="card-body">
             <app-gauge [gaugeChartData]="chartDataExecution"></app-gauge>
           </div>
           <ul class="list-group list-group-flush">
             <li class="list-group-item">
-              EJECUTADO: {{detailExecuted.executed|currency:"Bs."}}
+              EJECUTADO: {{ detailExecuted.executed | currency : "Bs." }}
             </li>
             <li class="list-group-item">
-              TOTAL: {{detailExecuted.projection|currency:"Bs."}}
+              TOTAL: {{ detailExecuted.projection | currency : "Bs." }}
             </li>
           </ul>
-          <div class="card-footer">
-            <button mat-raised-button color="primary" (click)="viewDetailsExecution()">VER MAS</button>
+          <div class="card-footer d-flex justify-content-center">
+            <button mat-icon-button (click)="viewDetailsExecution()">
+              <mat-icon>lists</mat-icon>
+            </button>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</form>
+  </form>
+</div>

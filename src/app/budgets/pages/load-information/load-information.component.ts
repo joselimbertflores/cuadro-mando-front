@@ -2,12 +2,12 @@ import { Component } from '@angular/core';
 import Swal from 'sweetalert2';
 import { read, utils } from 'xlsx';
 import { MatDialogRef } from '@angular/material/dialog';
-import { ExcelDataExecution } from '../../interfaces/execution.model';
+import { ExcelDataExecution } from '../../interfaces/execution-group.model';
 import { ExecutionService } from '../../services/execution.service';
-import { ExecutionDto } from '../../dtos/execution.dto';
 import { ExcelDataEarning } from '../../interfaces/earning.model';
 import { EarningDto, ProjectionDto } from '../../dtos/earning.dto';
 import { EarningService } from '../../services/earning.service';
+import { ExecutionDetailDto } from '../../dtos';
 
 @Component({
   selector: 'app-load-information',
@@ -79,7 +79,7 @@ export class LoadInformationComponent {
   }
   uploadExecution() {
     const excelData: ExcelDataExecution[] = this.dataSource
-    let execution: ExecutionDto = {
+    let execution: ExecutionDetailDto = {
       data: [],
       date: this.dateUpload
     }
@@ -103,7 +103,7 @@ export class LoadInformationComponent {
       })
       return execution
     })
-    this.executionService.add(execution).subscribe(execution => {
+    this.executionService.addDetail(execution).subscribe(execution => {
       this.dialogRef.close(execution)
     })
   }

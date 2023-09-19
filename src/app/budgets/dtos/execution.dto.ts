@@ -1,20 +1,14 @@
-export interface ExecutionDto {
-    data: {
-        secretaria: string;
-        programa: string;
-        tipoDeGasto: string
-        DA: string
-        UE: string
-        catPrg: string
-        descripcionCatPrg: string
-        presupuestoInicial: number
-        modAprobadas: number
-        presupVig: number
-        preventivo: number
-        compromiso: number
-        ejecutado: number
-        pagado: number
-        saldoDeveng: number
-    }[]
-    date: Date
+export class ExecutionDto {
+  static fromForm(values: any) {
+    return new ExecutionDto(
+      parseFloat(values['vigente']),
+      parseFloat(values['ejecutado']),
+      new Date(values['date'])
+    );
+  }
+  constructor(
+    public vigente: number,
+    public ejecutado: number,
+    public date: Date
+  ) {}
 }

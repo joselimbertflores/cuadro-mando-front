@@ -23,11 +23,12 @@ import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatStepperModule } from '@angular/material/stepper';
+import { OverlayModule } from '@angular/cdk/overlay';
 @NgModule({
   declarations: [],
-  imports: [
-    CommonModule
-  ],
+  imports: [CommonModule],
   exports: [
     MatGridListModule,
     CdkTableModule,
@@ -52,7 +53,10 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
     MatPaginatorModule,
     MatButtonToggleModule,
     ScrollingModule,
-    MatBottomSheetModule
-  ]
+    MatBottomSheetModule,
+    MatCheckboxModule,
+    MatStepperModule,
+    OverlayModule,
+  ],
 })
-export class MaterialModule { }
+export class MaterialModule {}

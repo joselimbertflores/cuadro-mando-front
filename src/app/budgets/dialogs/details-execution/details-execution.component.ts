@@ -1,7 +1,7 @@
 import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { ChartData } from 'chart.js';
-import { GroupedExecution } from '../../interfaces/execution.model';
+import { GroupedExecution } from '../../interfaces/execution-group.model';
 
 @Component({
   selector: 'app-details-execution',

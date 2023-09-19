@@ -7,17 +7,19 @@ import { RegisterComponent } from '../register/register.component';
 import { Earning } from '../../interfaces/earning.model';
 import { forkJoin } from 'rxjs';
 import { EarningService } from '../../services/earning.service';
-import { Execution } from '../../interfaces/execution.model';
+import { ExecutionGroup } from '../../interfaces/execution-group.model';
+import { ExecutionRegisterDialogComponent } from '../../dialogs/execution-register-dialog/execution-register-dialog.component';
+import { collectionRecord } from '../../interfaces/collection-record';
 
 @Component({
   selector: 'app-records',
   templateUrl: './records.component.html',
-  styleUrls: ['./records.component.scss']
+  styleUrls: ['./records.component.scss'],
 })
 export class RecordsComponent {
-  dataSourceExecution = new MatTableDataSource<Execution>();
-  dataSourceEarning = new MatTableDataSource<Earning>();
-  displayedColumns: string[] = ['user', 'date'];
+  dataSourceExecution = new MatTableDataSource<ExecutionGroup>();
+  dataSourceCollection: collectionRecord[] = [];
+  displayedColumns: string[] = ['user', 'total', 'date'];
 
   constructor(
     public dialog: MatDialog,
@@ -26,53 +28,56 @@ export class RecordsComponent {
   ) {
     forkJoin([
       this.executionService.getRecordsExecution(),
-      this.earningService.getRecordsEarning()
-    ]).subscribe(data => {
-      this.dataSourceExecution = new MatTableDataSource(data[0])
-      this.dataSourceEarning = new MatTableDataSource(data[1])
-    })
+      this.earningService.getRecords(10, 0),
+    ]).subscribe((data) => {
+      this.dataSourceExecution = new MatTableDataSource(data[0]);
+      this.dataSourceCollection = data[1].records;
+    });
   }
 
   openDialog() {
-    const dialogRef = this.dialog.open(LoadInformationComponent,
-      {
-        width: '1600px',
-      });
-    dialogRef.afterClosed().subscribe((result: Execution) => {
+    const dialogRef = this.dialog.open(LoadInformationComponent, {
+      width: '1600px',
+    });
+    dialogRef.afterClosed().subscribe((result: ExecutionGroup) => {
       if (result) {
-        const index = this.dataSourceExecution.data.findIndex(el => el._id === result._id)
+        const index = this.dataSourceExecution.data.findIndex(
+          (el) => el._id === result._id
+        );
         if (index > -1) {
-          this.dataSourceExecution.data[index] = result
+          this.dataSourceExecution.data[index] = result;
+        } else {
+          this.dataSourceExecution.data.unshift(result);
         }
-        else {
-          this.dataSourceExecution.data.unshift(result)
-        }
-        this.dataSourceExecution = new MatTableDataSource(this.dataSourceExecution.data)
+        this.dataSourceExecution = new MatTableDataSource(
+          this.dataSourceExecution.data
+        );
       }
-
     });
   }
 
   addEarning() {
-    const dialogRef = this.dialog.open(RegisterComponent,
-      { width: '600px' });
-    dialogRef.afterClosed().subscribe((result: Earning) => {
-      if (result) {
-        const index = this.dataSourceEarning.data.findIndex(el => el._id === result._id)
-        if (index > -1) {
-          this.dataSourceEarning.data[index] = result
-        }
-        else {
-          this.dataSourceEarning.data.unshift(result)
-        }
-        this.dataSourceEarning = new MatTableDataSource(this.dataSourceEarning.data)
-      }
-
-    });
+    // const dialogRef = this.dialog.open(RegisterComponent, { width: '600px' });
+    // dialogRef.afterClosed().subscribe((result: Earning) => {
+    //   if (result) {
+    //     const index = this.dataSourceEarning.data.findIndex(
+    //       (el) => el._id === result._id
+    //     );
+    //     if (index > -1) {
+    //       this.dataSourceEarning.data[index] = result;
+    //     } else {
+    //       this.dataSourceEarning.data.unshift(result);
+    //     }
+    //     this.dataSourceEarning = new MatTableDataSource(
+    //       this.dataSourceEarning.data
+    //     );
+    //   }
+    // });
   }
 
-
-
-
-
+  addExecution() {
+    const dialogRef = this.dialog.open(ExecutionRegisterDialogComponent, {
+      width: '500px',
+    });
+  }
 }

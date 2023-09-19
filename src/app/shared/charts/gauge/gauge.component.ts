@@ -1,4 +1,11 @@
-import { AfterViewInit, Component, Input, OnChanges, SimpleChanges, ViewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  Input,
+  OnChanges,
+  SimpleChanges,
+  ViewChild,
+} from '@angular/core';
 
 import {
   ApexNonAxisChartSeries,
@@ -7,8 +14,9 @@ import {
   ChartComponent,
   ApexDataLabels,
   ApexLegend,
-  ApexFill
-} from "ng-apexcharts";
+  ApexFill,
+  ApexResponsive,
+} from 'ng-apexcharts';
 import { GaugeChartData } from '../interfaces/gauge-chart.interface';
 
 export type ChartOptions = {
@@ -18,19 +26,18 @@ export type ChartOptions = {
   plotOptions: ApexPlotOptions;
   dataLabels: ApexDataLabels;
   legend: ApexLegend;
-  fill: ApexFill
-  colors: any[]
+  fill: ApexFill;
+  colors: any[];
 };
-
 
 @Component({
   selector: 'app-gauge',
   templateUrl: './gauge.component.html',
-  styleUrls: ['./gauge.component.scss']
+  styleUrls: ['./gauge.component.scss'],
 })
 export class GaugeComponent implements OnChanges {
-  @ViewChild("chart") chart: ChartComponent | undefined;
-  @Input() gaugeChartData: GaugeChartData = { data: 0, label: '', color: '' }
+  @ViewChild('chart') chart: ChartComponent | undefined;
+  @Input() gaugeChartData: GaugeChartData = { data: 0, label: '', color: '' };
   public chartOptions: Partial<ChartOptions>;
 
   constructor() {
@@ -38,35 +45,46 @@ export class GaugeComponent implements OnChanges {
       series: [],
       labels: [],
       chart: {
-        height: 450,
-        type: "radialBar",
+        height: 'auto',
+        type: 'radialBar',
       },
       plotOptions: {
         radialBar: {
           hollow: {
             size: '60%',
           },
+
           dataLabels: {
             name: {
-              fontSize: "20px"
+              fontSize: '20px',
             },
             value: {
-              fontSize: "35px",
-            }
-          }
-        }
+              fontSize: '35px',
+            },
+          },
+          track: {
+            background: '#CED4DA',
+          },
+        },
       },
       fill: {
-        colors: ['']
+        colors: [''],
       },
     };
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    this.chartOptions.series = [parseFloat(this.gaugeChartData.data.toFixed(2))]
-    this.chartOptions.labels = [this.gaugeChartData.label.toUpperCase()]
+    this.chartOptions.series = [
+      parseFloat(
+        this.gaugeChartData.data ? this.gaugeChartData.data.toFixed(2) : '0'
+      ),
+    ];
+    this.chartOptions.labels = [this.gaugeChartData.label.toUpperCase()];
     this.chartOptions.fill = {
-      colors: [this.gaugeChartData.color ? this.gaugeChartData.color : '']
+      colors: [this.gaugeChartData.color ? this.gaugeChartData.color : ''],
+    };
+    if (this.chart) {
+      this.chart.render();
     }
   }
   // dinamicColor
