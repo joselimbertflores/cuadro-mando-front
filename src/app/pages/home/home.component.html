@@ -12,7 +12,7 @@
       <mat-icon>menu</mat-icon>
     </button>
     <span>GAMS</span>
-    <span class="example-spacer"></span>
+    <span class="toolbar-spacer"></span>
     <button
       mat-icon-button
       [matMenuTriggerFor]="menu"
@@ -39,6 +39,51 @@
       [opened]="true"
     >
       <mat-nav-list>
+        <ng-container *ngFor="let menu of menuSystem">
+          <ng-container
+            [ngTemplateOutlet]="menu.children ? childMenu : parentMenu"
+            [ngTemplateOutletContext]="{ menu: menu }"
+          >
+          </ng-container>
+        </ng-container>
+      </mat-nav-list>
+
+      <ng-template #parentMenu let-menu="menu">
+        <mat-divider></mat-divider>
+        <mat-list-item
+          [routerLink]="menu.routerLink"
+          routerLinkActive="active-link"
+        >
+          <mat-icon matListItemIcon>{{ menu.icon }}</mat-icon>
+          <span matListItemTitle>{{ menu.text }}</span>
+        </mat-list-item>
+      </ng-template>
+
+      <ng-template #childMenu let-menu="menu">
+        <mat-divider></mat-divider>
+        <mat-expansion-panel [expanded]="true" [class.mat-elevation-z0]="true">
+          <mat-expansion-panel-header>
+            <mat-icon mat-list-icon style="margin-right: 30px">{{
+              menu.icon
+            }}</mat-icon>
+            <span style="font-size: 16px">{{ menu.text }}</span>
+          </mat-expansion-panel-header>
+          <mat-nav-list>
+            <mat-list-item
+              *ngFor="let submenu of menu.children"
+              [routerLink]="submenu.routerLink"
+              routerLinkActive="active-link"
+            >
+              <mat-icon matListItemIcon matBadgeColor="warn" matBadge="99">{{
+                submenu.icon
+              }}</mat-icon>
+              <span matListItemTitle>{{ submenu.text }}</span>
+            </mat-list-item>
+          </mat-nav-list>
+        </mat-expansion-panel>
+      </ng-template>
+
+      <!-- <mat-nav-list>
         <mat-list-item [routerLink]="'budgets/dashboard'">
           <mat-icon matListItemIcon>analytics</mat-icon>
           <span matListItemTitle>Estadisticas</span>
@@ -75,7 +120,7 @@
           <mat-icon matListItemIcon>list_alt</mat-icon>
           <span matListItemTitle>Users</span>
         </mat-list-item>
-      </mat-nav-list>
+      </mat-nav-list> -->
     </mat-sidenav>
     <mat-sidenav-content>
       <router-outlet></router-outlet>

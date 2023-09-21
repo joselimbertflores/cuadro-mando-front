@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment.development';
 import {
@@ -8,6 +8,7 @@ import {
 import { map } from 'rxjs';
 import { detailDepartment } from '../interfaces/execution/deparments.interface';
 import { ExecutionDetailDto, ExecutionDto } from '../dtos';
+import { executionRecord } from '../interfaces/execution-records.interface';
 
 const baseUrl = environment.baseUrl;
 @Injectable({
@@ -21,11 +22,7 @@ export class ExecutionService {
   }
 
   add(execution: ExecutionDto) {
-    return this.http.post<any>(`${baseUrl}/execution`, execution);
-  }
-
-  getRecordsExecution() {
-    return this.http.get<any[]>(`${baseUrl}/execution`);
+    return this.http.post<executionRecord>(`${baseUrl}/execution`, execution);
   }
 
   getDetailByDate(date: Date) {
@@ -72,5 +69,21 @@ export class ExecutionService {
           return resp[0];
         })
       );
+  }
+
+  getRecordsDetailed() {
+    return this.http.get<any[]>(`${baseUrl}/execution/records`);
+  }
+
+  getRecordsSummary(limit: number, offset: number) {
+    const params = new HttpParams()
+      .set('limit', limit)
+      .set('offset', limit * offset);
+    return this.http.get<{ execution: executionRecord[]; length: number }>(
+      `${baseUrl}/execution/records/summary`,
+      {
+        params,
+      }
+    );
   }
 }

@@ -4,6 +4,7 @@ import { EarningService } from '../../services/earning.service';
 import { PaginatorService } from 'src/app/shared/services/paginator.service';
 import { MatDialog } from '@angular/material/dialog';
 import { RegisterComponent } from '../register/register.component';
+import { LoadInformationComponent } from '../load-information/load-information.component';
 
 @Component({
   selector: 'app-collection-records',
@@ -40,6 +41,17 @@ export class CollectionRecordsComponent {
     const dialogRef = this.dialog.open(RegisterComponent, { width: '600px' });
     dialogRef.afterClosed().subscribe((result: any) => {
       if (result) {
+        this.getRecords();
+      }
+    });
+  }
+  upload() {
+    const dialogRef = this.dialog.open(LoadInformationComponent, {
+      width: '1200px',
+    });
+    dialogRef.afterClosed().subscribe((result: any) => {
+      if (result) {
+        this.getRecords();
       }
     });
   }

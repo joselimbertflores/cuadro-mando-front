@@ -26,6 +26,7 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatStepperModule } from '@angular/material/stepper';
 import { OverlayModule } from '@angular/cdk/overlay';
+import { MatExpansionModule } from '@angular/material/expansion';
 @NgModule({
   declarations: [],
   imports: [CommonModule],
@@ -57,6 +58,7 @@ import { OverlayModule } from '@angular/cdk/overlay';
     MatCheckboxModule,
     MatStepperModule,
     OverlayModule,
+    MatExpansionModule,
   ],
 })
 export class MaterialModule {}

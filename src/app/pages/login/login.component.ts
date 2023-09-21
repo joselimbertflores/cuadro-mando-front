@@ -22,7 +22,11 @@ export class LoginComponent {
 
   login() {
     this.authService.login(this.FormUser.value).subscribe((data) => {
-      this.router.navigate(['/budgets/dashboard']);
+      if (data.resources.includes('admin')) {
+        this.router.navigate(['admin/users']);
+      } else {
+        this.router.navigate(['dashboard']);
+      }
     });
   }
 }

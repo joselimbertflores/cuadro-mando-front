@@ -2,21 +2,20 @@
   <mat-toolbar>
     <span>REGISTROS RECAUDACION</span>
     <span class="toolbar-spacer"></span>
-    <button
-      mat-icon-button
-      class="example-icon"
-      (click)="addCollection()"
-    >
+    <button mat-icon-button class="example-icon" (click)="addCollection()">
       <mat-icon>add</mat-icon>
+    </button>
+    <button mat-icon-button class="example-icon" (click)="upload()">
+      <mat-icon>upload</mat-icon>
     </button>
   </mat-toolbar>
 </p>
-<div class="container-fluid">
+<div class="container-fluid animate__animated animate__fadeIn">
   <div class="mat-elevation-z8">
     <table mat-table [dataSource]="dataSource">
       <ng-container matColumnDef="user">
         <th mat-header-cell *matHeaderCellDef>Funcionario</th>
-        <td mat-cell *matCellDef="let element">{{ element.user }}</td>
+        <td mat-cell *matCellDef="let element">{{ element.user.fullname }}</td>
       </ng-container>
       <ng-container matColumnDef="actividades">
         <th mat-header-cell *matHeaderCellDef>Actividades</th>

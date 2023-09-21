@@ -20,10 +20,9 @@ export class UserDialogComponent implements OnInit {
   FormUser: FormGroup;
   hidePassword = true;
   roles = [
-    { name: 'Registro recaudacion', value: 'add-collection', selected: false },
-    { name: 'Registro ejecucion', value: 'add-execution', selected: false },
-    { name: 'Reportes recaudacion', value: 'view-collection', selected: false },
-    { name: 'Reportes ejecucion', value: 'view-execution', selected: false },
+    { name: 'Encargado recaudacion', value: 'collection', selected: false },
+    { name: 'Encargado ejecucion', value: 'execution', selected: false },
+    { name: 'Funcionario', value: 'officer', selected: false },
     { name: 'Administrador', value: 'admin', selected: false },
   ];
   selectedRoles: string[] = [];

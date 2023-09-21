@@ -11,10 +11,10 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 export class RegisterComponent {
 
   FormData: FormGroup = this.fb.group({
-    ACTIVIDADES: ['', Validators.required],
-    INMUEBLES: ['', Validators.required],
-    TASAS: ['', Validators.required],
-    VEHICULOS: ['', Validators.required],
+    ACTIVIDADES: [0, Validators.required],
+    INMUEBLES: [0, Validators.required],
+    TASAS: [0, Validators.required],
+    VEHICULOS: [0, Validators.required],
     date: [new Date(), Validators.required]
   });
 

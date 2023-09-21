@@ -11,8 +11,8 @@ import { ExecutionDto } from '../../dtos';
 })
 export class ExecutionRegisterDialogComponent {
   formExecution = this._fb.group({
-    ejecutado: ['', Validators.required],
-    vigente: ['', Validators.required],
+    ejecutado: [0, Validators.required],
+    vigente: [0, Validators.required],
     date: [new Date(), Validators.required],
   });
   constructor(
