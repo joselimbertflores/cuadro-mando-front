@@ -45,9 +45,9 @@
               <mat-label>Selecciones una fecha</mat-label>
               <input
                 matInput
-                formControlName="executionDate"
+                formControlName="earningDate"
                 [matDatepicker]="pickerExecution"
-                (dateChange)="getExecution()"
+                (dateChange)="getCollection()"
                 readonly
               />
               <mat-datepicker-toggle
@@ -83,9 +83,9 @@
               <mat-label>Seleccione una fecha</mat-label>
               <input
                 matInput
-                formControlName="earningDate"
+                formControlName="executionDate"
                 [matDatepicker]="picker"
-                (dateChange)="getCollection()"
+                (dateChange)="getExecution()"
                 readonly
               />
               <mat-datepicker-toggle

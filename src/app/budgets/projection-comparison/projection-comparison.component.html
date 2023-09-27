@@ -1,4 +1,4 @@
-<div class="container-fluid">
+<div class="container-fluid p-2">
   <h1>PROYECCION RECAUDACION</h1>
   <div class="row">
     <div class="col-sm-10">
@@ -56,11 +56,18 @@
             <td>{{ item.dif | currency : "Bs." }}</td>
             <td>{{ item.acumulate | currency : "Bs." }}</td>
             <td>
-              <span *ngIf="item.indicator" class="badge bg-success"
+              <span
+                *ngIf="item.indicator == 'excedente'"
+                class="badge bg-success"
                 >EXCEDENTE</span
               >
-              <span *ngIf="!item.indicator" class="badge bg-danger"
+              <span *ngIf="item.indicator == 'deficit'" class="badge bg-danger"
                 >DEFICIT</span
+              >
+              <span
+                *ngIf="item.indicator == 'pendiente'"
+                class="badge bg-warning"
+                >PENDIENTE</span
               >
             </td>
           </tr>

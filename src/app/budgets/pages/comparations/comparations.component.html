@@ -79,7 +79,7 @@
                 <td>{{compare(data[0].ACTIVIDADES, data[1].ACTIVIDADES)|currency:'Bs'}}</td>
                 <td>
                   <div *ngIf="compare(data[0].ACTIVIDADES, data[1].ACTIVIDADES).includes('-'); else loggedOut">
-                    <span class="badge bg-success">DEFICIT</span>
+                    <span class="badge bg-danger">DEFICIT</span>
                   </div>
                   <ng-template #loggedOut>
                     <span class="badge bg-success">EXCEDENTE</span>
@@ -93,7 +93,7 @@
                 <td>{{compare(data[0].INMUEBLES, data[1].INMUEBLES)|currency:'Bs'}}</td>
                 <td>
                   <div *ngIf="compare(data[0].INMUEBLES, data[1].INMUEBLES).includes('-'); else loggedOut">
-                    <span class="badge bg-success">DEFICIT</span>
+                    <span class="badge bg-danger">DEFICIT</span>
                   </div>
                   <ng-template #loggedOut>
                     <span class="badge bg-success">EXCEDENTE</span>

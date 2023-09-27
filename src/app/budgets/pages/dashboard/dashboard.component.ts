@@ -57,8 +57,8 @@ export class DashboardComponent implements AfterViewInit {
   execution: GroupedExecution;
 
   FormDates = new FormGroup({
-    executionDate: new FormControl(moment()),
     earningDate: new FormControl(moment()),
+    executionDate: new FormControl(moment()),
   });
 
   constructor(

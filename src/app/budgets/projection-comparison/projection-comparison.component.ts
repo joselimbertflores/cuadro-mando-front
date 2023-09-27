@@ -84,8 +84,14 @@ export class ProjectionComparisonComponent {
               earningMonth.TASAS +
               earningMonth.VEHICULOS
             : 0;
-          const difference = totalProjection - totalEarning;
-          const indicator = difference > 0 ? false : true;
+          const difference =
+            totalEarning !== 0 ? totalEarning - totalProjection : 0;
+          const indicator =
+            difference == 0
+              ? 'pendiente'
+              : difference > 0
+              ? 'excedente'
+              : 'deficit';
           acumulate = acumulate + difference;
           this.dataSource.push({
             date: new Date(2000, index, 2),
