@@ -46,7 +46,6 @@ export class UsersComponent {
   }
   delete(user: user) {
     this.userService.delete(user._id).subscribe((resp) => {
-      console.log(resp);
       const index = this.dataSource.findIndex(
         (element) => element._id === resp._id
       );

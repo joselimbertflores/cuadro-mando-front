@@ -1,64 +1,104 @@
-<mat-toolbar>
-  <span>HISTORICOS</span>
-  <span class="toolbar-spacer"></span>
-  <button
-    (click)="addData()"
-    mat-icon-button
-    class="example-icon"
-    aria-label="Example icon-button with share icon"
-  >
-    <mat-icon>add</mat-icon>
-  </button>
-</mat-toolbar>
-<div class="container-fluid">
-  <div class="row mb-5">
-    <div class="col-sm-12 shadow-lg p-3 mb-4 bg-body-tertiary rounded">
-      <app-line [lineChartData]="chartData"></app-line>
+<p>
+  <mat-toolbar>
+    <span>COMPARACION RECAUDACION</span>
+  </mat-toolbar>
+</p>
+<div class="container animate__animated animate__fadeIn">
+  <div class="row text-center">
+    <div class="col-sm-6">
+      <mat-form-field class="example-form-field">
+        <mat-label>PRIMERA FECHA</mat-label>
+        <input
+          [(ngModel)]="dates[0]"
+          matInput
+          [matDatepicker]="datepicker1"
+          (dateChange)="get(0)"
+        />
+        <mat-datepicker-toggle
+          matIconSuffix
+          [for]="datepicker1"
+        ></mat-datepicker-toggle>
+        <mat-datepicker #datepicker1></mat-datepicker>
+      </mat-form-field>
+      <div class="card shadow" *ngIf="chartData[0]">
+        <div class="card-body">
+          <app-gauge [gaugeChartData]="chartData[0]"></app-gauge>
+        </div>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item">
+            RECAUDADO: {{ detailCollection(0).collection | currency : "Bs." }}
+          </li>
+          <li class="list-group-item">
+            PROYECTADO:
+            {{ detailCollection(0).yearProjection | currency : "Bs." }}
+          </li>
+        </ul>
+      </div>
     </div>
-
-    <div class="col-sm-12" *ngIf="dataSource.length > 0">
-      <table
-        mat-table
-        [dataSource]="dataSource"
-        class="mat-elevation-z8 demo-table"
-      >
-        <ng-container matColumnDef="number">
-          <th mat-header-cell *matHeaderCellDef>No.</th>
-          <td mat-cell *matCellDef="let element; let i = index">
-            {{ i + 1 }}
-          </td>
-        </ng-container>
-
-        <ng-container matColumnDef="year">
-          <th mat-header-cell *matHeaderCellDef>GESTION</th>
-          <td mat-cell *matCellDef="let element">
-            {{ element.year }}
-          </td>
-        </ng-container>
-        <ng-container matColumnDef="total">
-          <th mat-header-cell *matHeaderCellDef>TOTAL RECAUDADO</th>
-          <td mat-cell *matCellDef="let element">
-            {{ element.total | currency : "Bs." }}
-          </td>
-        </ng-container>
-
-        <ng-container matColumnDef="options">
-          <th mat-header-cell *matHeaderCellDef></th>
-          <td mat-cell *matCellDef="let element">
-            <button
-              style="color: red"
-              (click)="remove(element)"
-              mat-icon-button
-              aria-label="Example icon button with a vertical three dot icon"
-            >
-              <mat-icon>delete</mat-icon>
-            </button>
-          </td>
-        </ng-container>
-
-        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
-      </table>
+    <div class="col-sm-6">
+      <mat-form-field class="example-form-field">
+        <mat-label>SEGUNDA FECHA</mat-label>
+        <input
+          [(ngModel)]="dates[1]"
+          matInput
+          [matDatepicker]="datepicker2"
+          (dateChange)="get(1)"
+        />
+        <mat-datepicker-toggle
+          matIconSuffix
+          [for]="datepicker2"
+        ></mat-datepicker-toggle>
+        <mat-datepicker #datepicker2></mat-datepicker>
+      </mat-form-field>
+      <div class="card shadow" *ngIf="chartData[1]">
+        <div class="card-body">
+          <app-gauge [gaugeChartData]="chartData[1]"></app-gauge>
+        </div>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item">
+            RECAUDADO: {{ detailCollection(1).collection | currency : "Bs." }}
+          </li>
+          <li class="list-group-item">
+            PROYECTADO:
+            {{ detailCollection(1).yearProjection | currency : "Bs." }}
+          </li>
+        </ul>
+      </div>
     </div>
+  </div>
+  <div class="row mt-3">
+    <table class="table" *ngIf="compareData.length > 0; else noDataTemplate">
+      <thead>
+        <tr>
+          <th scope="col">RUBROS</th>
+          <th scope="col">{{ dates[0] | date : "longDate" }}</th>
+          <th scope="col">{{ dates[0] | date : "longDate" }}</th>
+          <th scope="col">status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of compareData">
+          <th scope="row">{{ item.label }}</th>
+          <td>{{ item.amount1 | currency : "Bs." }}</td>
+          <td>{{ item.amount2 | currency : "Bs." }}</td>
+          <td>
+            <div [ngSwitch]="item.status">
+              <div *ngSwitchCase="'EXCEDENTE'">
+                <span class="badge bg-success">EXCEDENTE</span>
+              </div>
+              <div *ngSwitchCase="'DEFICIT'">
+                <span class="badge bg-danger">DEFICIT</span>
+              </div>
+              <div *ngSwitchDefault>SIN DIFERENCIA</div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <ng-template #noDataTemplate>
+      <div class="alert alert-primary text-center" role="alert">
+        SELECCIONE LAS FECHAS PARA LA COMPARACION
+      </div>
+    </ng-template>
   </div>
 </div>

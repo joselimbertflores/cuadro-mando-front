@@ -1,20 +1,25 @@
-export interface ExecutionDetailDto {
-    data: {
-        secretaria: string;
-        programa: string;
-        tipoDeGasto: string
-        DA: string
-        UE: string
-        catPrg: string
-        descripcionCatPrg: string
-        presupuestoInicial: number
-        modAprobadas: number
-        presupVig: number
-        preventivo: number
-        compromiso: number
-        ejecutado: number
-        pagado: number
-        saldoDeveng: number
-    }[]
-    date: Date
+import { executionDetail, excelDataExecution } from '../interfaces';
+
+export class ExecutionDetailDto {
+  static fromExcel(excelData: excelDataExecution[], dateUpload: Date) {
+    const execution: executionDetail[] = excelData.map((element) => ({
+      secretaria: element.Secretaria,
+      tipoDeGasto: element['tipo de gasto'],
+      programa: element['Programa'],
+      DA: element['DA'],
+      UE: element['UE'],
+      catPrg: element['Cat. Prg.'],
+      descripcionCatPrg: element['Descripción Cat. Prg.'],
+      presupuestoInicial: element['Presupuesto Inicial'],
+      modAprobadas: element['Mod. Aprobadas'],
+      presupVig: element['Presup. Vig.'],
+      preventivo: element['Preventivo'],
+      compromiso: element['Compromiso'],
+      ejecutado: element['Ejecutado'],
+      pagado: element['Pagado'],
+      saldoDeveng: element['Saldo Deveng.'],
+    }));
+    return new ExecutionDetailDto(execution, dateUpload);
+  }
+  constructor(public data: executionDetail[], public date: Date) {}
 }

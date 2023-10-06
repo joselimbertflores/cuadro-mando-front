@@ -2,16 +2,16 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Routes } from '@angular/router';
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
-import { LoadInformationComponent } from './pages/load-information/load-information.component';
+import { LoadInformationComponent } from './dialogs/load-information/load-information.component';
 import { ExecutionRecordsComponent } from './pages/execution-records/execution-records.component';
+import { CollectionHistoryComponent } from './pages/collection-history/collection-history.component';
 import { CollectionComparisonComponent } from './pages/collection-comparison/collection-comparison.component';
-import { ComparationsComponent } from './pages/comparations/comparations.component';
-import { ProjectionComparisonComponent } from './projection-comparison/projection-comparison.component';
 import { ExecutionDepartmentsComponent } from './pages/execution-departments/execution-departments.component';
 import { ExecutionComponent } from './pages/execution/execution.component';
 import { CollectionRecordsComponent } from './pages/collection-records/collection-records.component';
 import { ExecutionRecordsSummaryComponent } from './pages/execution-records-summary/execution-records-summary.component';
 import { roleGuard } from '../auth/guards/role.guard';
+import { CollectionProjectionComponent } from './pages/collection-projection/collection-projection.component';
 
 const routes: Routes = [
   {
@@ -20,15 +20,24 @@ const routes: Routes = [
     canActivate: [roleGuard],
     data: { resource: ['officer'] },
   },
-  // { path: 'records', component: RecordsComponent },
-  { path: 'collection/records', component: CollectionRecordsComponent },
-  { path: 'execution/records', component: ExecutionRecordsComponent },
-  { path: 'execution/summary', component: ExecutionRecordsSummaryComponent },
-  { path: 'collection/projection', component: ProjectionComparisonComponent },
-  { path: 'collection/comparation', component: ComparationsComponent },
-  { path: 'collection/history', component: CollectionComparisonComponent },
-  { path: 'execution/departments', component: ExecutionDepartmentsComponent },
-  { path: 'execution/comparation', component: ExecutionComponent },
+  {
+    path: 'collection/records',
+    component: CollectionRecordsComponent,
+    canActivate: [roleGuard],
+    data: { resource: ['collection'] },
+  },
+  {
+    path: 'executions/records',
+    component: ExecutionRecordsComponent,
+    canActivate: [roleGuard],
+    data: { resource: ['execution'] },
+  },
+  { path: 'executions/summary', component: ExecutionRecordsSummaryComponent },
+  { path: 'collection/projection', component: CollectionProjectionComponent },
+  { path: 'collection/comparation', component: CollectionComparisonComponent },
+  { path: 'collection/history', component: CollectionHistoryComponent },
+  { path: 'executions/comparation', component: ExecutionComponent },
+  { path: 'executions/:date', component: ExecutionDepartmentsComponent },
 ];
 
 @NgModule({

@@ -1,0 +1,45 @@
+<p>
+  <mat-toolbar>
+    <span>RECAUDACION POR GESTIONES</span>
+    <span class="toolbar-spacer"></span>
+    <button
+      (click)="addData()"
+      mat-icon-button
+      class="example-icon"
+      aria-label="Example icon-button with share icon"
+    >
+      <mat-icon>add</mat-icon>
+    </button>
+  </mat-toolbar>
+</p>
+
+<div class="container">
+  <div class="row mb-5">
+    <div class="col-sm-12 shadow-lg p-3 mb-4 bg-body-tertiary rounded">
+      <app-line [lineChartData]="chartData"></app-line>
+    </div>
+
+    <div class="col-sm-12" *ngIf="dataSource.length > 0">
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">AÑO</th>
+            <th scope="col">RECAUDADO</th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of dataSource">
+            <td>{{ item.year }}</td>
+            <td>{{ item.collection | currency : "Bs." }}</td>
+            <td style="vertical-align: middle">
+              <button mat-icon-button (click)="remove(item)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

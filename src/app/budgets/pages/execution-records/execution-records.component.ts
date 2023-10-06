@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ExecutionService } from '../../services/execution.service';
 import { PaginatorService } from 'src/app/shared/services/paginator.service';
-import { LoadInformationComponent } from '../load-information/load-information.component';
+import { LoadInformationComponent } from '../../dialogs/load-information/load-information.component';
 import { executionRecord } from '../../interfaces/execution-records.interface';
 
 @Component({

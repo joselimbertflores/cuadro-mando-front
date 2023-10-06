@@ -1,14 +1,8 @@
-import { ExecutionDetailDto } from '../dtos';
+import { user } from 'src/app/admin/interfaces/user.interface';
 
-export interface ExecutionGroup extends ExecutionDetailDto {
-  _id: string;
-  user: string;
-}
-
-export interface GroupedExecution {
+export interface groupedExecutionDetail {
   lastRecord: {
-    _id: string;
-    user: string;
+    user: user;
     date: string;
   };
   execution: {
@@ -18,11 +12,7 @@ export interface GroupedExecution {
   }[];
 }
 
-export interface departmentExecution {
-  _id: string;
-  presupuesto_vigente: number;
-  presupuesto_ejecutado: number;
-}
+
 
 export interface ExcelDataExecution {
   Secretaria: string;

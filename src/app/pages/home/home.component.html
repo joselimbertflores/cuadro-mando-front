@@ -3,16 +3,89 @@
     style="background-color: #33415c; color: white"
     class="example-toolbar"
   >
-    <button
-      (click)="snav.toggle()"
-      mat-icon-button
-      class="example-icon"
-      aria-label="Example icon-button with menu icon"
-    >
-      <mat-icon>menu</mat-icon>
-    </button>
     <span>GAMS</span>
     <span class="toolbar-spacer"></span>
+    <div *ngIf="!mobileQuery.matches; else mobileMenuTemplate">
+      <ng-container *ngFor="let mainItem of menuSystem">
+        <ng-container
+          [ngTemplateOutlet]="mainItem.children ? childMenu : parentMenu"
+          [ngTemplateOutletContext]="{ menu: menu }"
+        >
+        </ng-container>
+        <ng-template #parentMenu let-menu="menu">
+          <button
+            mat-button
+            [routerLink]="mainItem.routerLink"
+            routerLinkActive="active-link"
+          >
+            {{ mainItem.text }}
+          </button>
+        </ng-template>
+
+        <ng-template #childMenu let-menu="menu">
+          <button
+            mat-button
+            [routerLink]="mainItem.routerLink"
+            [matMenuTriggerFor]="sub_menu"
+          >
+            <mat-icon>expand_more</mat-icon>
+            {{ mainItem.text }}
+          </button>
+          <mat-menu #sub_menu="matMenu">
+            <button
+              *ngFor="let subItem of mainItem.children"
+              mat-menu-item
+              [routerLink]="subItem.routerLink"
+              routerLinkActive="active-link"
+            >
+              <mat-icon>{{ subItem.icon }}</mat-icon>
+              {{ subItem.text }}
+            </button>
+          </mat-menu>
+        </ng-template>
+      </ng-container>
+    </div>
+    <ng-template #mobileMenuTemplate>
+      <button mat-icon-button [matMenuTriggerFor]="children">
+        <mat-icon>more_vert</mat-icon>
+      </button>
+      <mat-menu #children="matMenu">
+        <ng-container *ngFor="let mainItem of menuSystem">
+          <ng-container
+            [ngTemplateOutlet]="mainItem.children ? childMenu : parentMenu"
+            [ngTemplateOutletContext]="{ menu: menu }"
+          >
+          </ng-container>
+          <ng-template #parentMenu let-menu="menu">
+            <button mat-menu-item [routerLink]="mainItem.routerLink">
+              {{ mainItem.text }}
+            </button>
+          </ng-template>
+
+          <ng-template #childMenu let-menu="menu">
+            <button
+              mat-menu-item
+              [routerLink]="mainItem.routerLink"
+              [matMenuTriggerFor]="sub_menu"
+            >
+              {{ mainItem.text }}
+            </button>
+            <mat-menu #sub_menu="matMenu">
+              <button
+                *ngFor="let subItem of mainItem.children"
+                mat-menu-item
+                [routerLink]="subItem.routerLink"
+                routerLinkActive="active-link"
+              >
+                <mat-icon>{{ subItem.icon }}</mat-icon>
+                {{ subItem.text }}
+              </button>
+            </mat-menu>
+          </ng-template>
+        </ng-container>
+      </mat-menu>
+    </ng-template>
+
     <button
       mat-icon-button
       [matMenuTriggerFor]="menu"
@@ -31,97 +104,6 @@
     class="example-sidenav-container"
     [style.marginTop.px]="mobileQuery.matches ? 56 : 0"
   >
-    <mat-sidenav
-      #snav
-      [mode]="mobileQuery.matches ? 'over' : 'side'"
-      [fixedInViewport]="mobileQuery.matches"
-      fixedTopGap="56"
-      [opened]="true"
-    >
-      <mat-nav-list>
-        <ng-container *ngFor="let menu of menuSystem">
-          <ng-container
-            [ngTemplateOutlet]="menu.children ? childMenu : parentMenu"
-            [ngTemplateOutletContext]="{ menu: menu }"
-          >
-          </ng-container>
-        </ng-container>
-      </mat-nav-list>
-
-      <ng-template #parentMenu let-menu="menu">
-        <mat-divider></mat-divider>
-        <mat-list-item
-          [routerLink]="menu.routerLink"
-          routerLinkActive="active-link"
-        >
-          <mat-icon matListItemIcon>{{ menu.icon }}</mat-icon>
-          <span matListItemTitle>{{ menu.text }}</span>
-        </mat-list-item>
-      </ng-template>
-
-      <ng-template #childMenu let-menu="menu">
-        <mat-divider></mat-divider>
-        <mat-expansion-panel [expanded]="true" [class.mat-elevation-z0]="true">
-          <mat-expansion-panel-header>
-            <mat-icon mat-list-icon style="margin-right: 30px">{{
-              menu.icon
-            }}</mat-icon>
-            <span style="font-size: 16px">{{ menu.text }}</span>
-          </mat-expansion-panel-header>
-          <mat-nav-list>
-            <mat-list-item
-              *ngFor="let submenu of menu.children"
-              [routerLink]="submenu.routerLink"
-              routerLinkActive="active-link"
-            >
-              <mat-icon matListItemIcon matBadgeColor="warn" matBadge="99">{{
-                submenu.icon
-              }}</mat-icon>
-              <span matListItemTitle>{{ submenu.text }}</span>
-            </mat-list-item>
-          </mat-nav-list>
-        </mat-expansion-panel>
-      </ng-template>
-
-      <!-- <mat-nav-list>
-        <mat-list-item [routerLink]="'budgets/dashboard'">
-          <mat-icon matListItemIcon>analytics</mat-icon>
-          <span matListItemTitle>Estadisticas</span>
-        </mat-list-item>
-        <mat-list-item [routerLink]="'budgets/execution'">
-          <mat-icon matListItemIcon>payments</mat-icon>
-          <span matListItemTitle>Ejecucion</span>
-        </mat-list-item>
-        <mat-list-item [routerLink]="'budgets/history'">
-          <mat-icon matListItemIcon>checklist</mat-icon>
-          <span matListItemTitle>Historicos</span>
-        </mat-list-item>
-        <mat-list-item [routerLink]="'budgets/comparations'">
-          <mat-icon matListItemIcon>low_priority</mat-icon>
-          <span matListItemTitle>Comparaciones</span>
-        </mat-list-item>
-        <mat-list-item [routerLink]="'budgets/projections'">
-          <mat-icon matListItemIcon>compare_arrows</mat-icon>
-          <span matListItemTitle>Proyecciones</span>
-        </mat-list-item>
-        <mat-list-item [routerLink]="'budgets/execution/departments'">
-          <mat-icon matListItemIcon>drag_indicator</mat-icon>
-          <span matListItemTitle>Secretarias</span>
-        </mat-list-item>
-        <mat-list-item [routerLink]="'budgets/records'">
-          <mat-icon matListItemIcon>list_alt</mat-icon>
-          <span matListItemTitle>Registros</span>
-        </mat-list-item>
-        <mat-list-item [routerLink]="'budgets/collection-records'">
-          <mat-icon matListItemIcon>list_alt</mat-icon>
-          <span matListItemTitle>Registros recaudacion</span>
-        </mat-list-item>
-        <mat-list-item [routerLink]="'admin/users'">
-          <mat-icon matListItemIcon>list_alt</mat-icon>
-          <span matListItemTitle>Users</span>
-        </mat-list-item>
-      </mat-nav-list> -->
-    </mat-sidenav>
     <mat-sidenav-content>
       <router-outlet></router-outlet>
     </mat-sidenav-content>

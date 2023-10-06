@@ -1,83 +1,73 @@
-<div class="container-fluid animate__animated animate__fadeIn">
-  <div class="row p-4 fs-5 mb-1">
-    <span>COMPARACION EJECUCION</span>
-  </div>
-  <div class="row g-4 text-center">
-    <div class="col-sm-4">
-      <div class="card shadow-lg rounded">
+<p><mat-toolbar> COMPARACION EJECUCION</mat-toolbar></p>
+<div class="container animate__animated animate__fadeIn">
+  <div class="row text-center">
+    <div class="col-sm-6">
+      <mat-form-field>
+        <mat-label>Fecha inicial</mat-label>
+        <input
+          (dateChange)="get(0)"
+          [(ngModel)]="dates[0]"
+          matInput
+          readonly
+          [matDatepicker]="picker1"
+        />
+        <mat-hint>DD/MM/YYYY</mat-hint>
+        <mat-datepicker-toggle
+          matIconSuffix
+          [for]="picker1"
+        ></mat-datepicker-toggle>
+        <mat-datepicker #picker1></mat-datepicker>
+      </mat-form-field>
+      <div class="card shadow-lg rounded" *ngIf="chartDataExecution1[0]">
         <div class="card-body">
-          <mat-form-field>
-            <mat-label>Fecha inicial</mat-label>
-            <input
-              (dateChange)="get(0)"
-              [(ngModel)]="dates[0]"
-              matInput
-              readonly
-              [matDatepicker]="picker1"
-            />
-            <mat-hint>DD/MM/YYYY</mat-hint>
-            <mat-datepicker-toggle
-              matIconSuffix
-              [for]="picker1"
-            ></mat-datepicker-toggle>
-            <mat-datepicker #picker1></mat-datepicker>
-          </mat-form-field>
-          <mat-form-field>
-            <mat-label>Fecha a comparar</mat-label>
-            <input
-              (dateChange)="get(1)"
-              [(ngModel)]="dates[1]"
-              matInput
-              readonly
-              [matDatepicker]="picker2"
-            />
-            <mat-hint>DD/MM/YYYY</mat-hint>
-            <mat-datepicker-toggle
-              matIconSuffix
-              [for]="picker2"
-            ></mat-datepicker-toggle>
-            <mat-datepicker #picker2></mat-datepicker>
-          </mat-form-field>
+          <app-gauge [gaugeChartData]="chartDataExecution1[0]"></app-gauge>
         </div>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item">
+            VIGENTE: {{ dataSourcce[0].vigente | currency : "Bs." }}
+          </li>
+          <li class="list-group-item">
+            EJECUTADO:
+            {{ dataSourcce[0].ejecutado | currency : "Bs." }}
+          </li>
+        </ul>
       </div>
     </div>
-    <ng-container>
-      <div class="col-sm-4" *ngIf="chartDataExecution1[0]">
-        <div class="card shadow-lg rounded">
-          <div class="card-body">
-            <app-gauge [gaugeChartData]="chartDataExecution1[0]"></app-gauge>
-          </div>
-          <ul class="list-group list-group-flush">
-            <li class="list-group-item">
-              VIGENTE: {{ dataSourcce[0].vigente | currency : "Bs." }}
-            </li>
-            <li class="list-group-item">
-              EJECUTADO:
-              {{ dataSourcce[0].ejecutado | currency : "Bs." }}
-            </li>
-          </ul>
+    <div class="col-sm-6">
+      <mat-form-field>
+        <mat-label>Fecha a comparar</mat-label>
+        <input
+          (dateChange)="get(1)"
+          [(ngModel)]="dates[1]"
+          matInput
+          readonly
+          [matDatepicker]="picker2"
+        />
+        <mat-hint>DD/MM/YYYY</mat-hint>
+        <mat-datepicker-toggle
+          matIconSuffix
+          [for]="picker2"
+        ></mat-datepicker-toggle>
+        <mat-datepicker #picker2></mat-datepicker>
+      </mat-form-field>
+      <div class="card shadow-lg rounded" *ngIf="chartDataExecution1[1]">
+        <div class="card-body">
+          <app-gauge
+            *ngIf="chartDataExecution1"
+            [gaugeChartData]="chartDataExecution1[1]"
+          ></app-gauge>
         </div>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item">
+            VIGENTE: {{ dataSourcce[1].vigente | currency : "Bs." }}
+          </li>
+          <li class="list-group-item">
+            EJECUTADO:
+            {{ dataSourcce[1].ejecutado | currency : "Bs." }}
+          </li>
+        </ul>
       </div>
-      <div class="col-sm-4" *ngIf="chartDataExecution1[1]">
-        <div class="card shadow-lg rounded">
-          <div class="card-body">
-            <app-gauge
-              *ngIf="chartDataExecution1"
-              [gaugeChartData]="chartDataExecution1[1]"
-            ></app-gauge>
-          </div>
-          <ul class="list-group list-group-flush">
-            <li class="list-group-item">
-              VIGENTE: {{ dataSourcce[1].vigente | currency : "Bs." }}
-            </li>
-            <li class="list-group-item">
-              EJECUTADO:
-              {{ dataSourcce[1].ejecutado | currency : "Bs." }}
-            </li>
-          </ul>
-        </div>
-      </div>
-    </ng-container>
+    </div>
   </div>
   <div class="row p-4" *ngIf="dataSourcce.length > 0">
     <table class="table">

@@ -18,7 +18,6 @@ export class AuthService {
         map((resp) => {
           localStorage.setItem('token', resp.token);
           this.roles = resp.resources;
-          console.log(resp);
           return resp;
         })
       );

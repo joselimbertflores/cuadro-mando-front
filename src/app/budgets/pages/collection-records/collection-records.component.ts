@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
 import { collectionRecord } from '../../interfaces/collection-record';
-import { EarningService } from '../../services/earning.service';
+import { CollectionService } from '../../services/collection.service';
 import { PaginatorService } from 'src/app/shared/services/paginator.service';
 import { MatDialog } from '@angular/material/dialog';
 import { RegisterComponent } from '../register/register.component';
-import { LoadInformationComponent } from '../load-information/load-information.component';
+import { LoadInformationComponent } from '../../dialogs/load-information/load-information.component';
 
 @Component({
   selector: 'app-collection-records',
@@ -23,7 +23,7 @@ export class CollectionRecordsComponent {
     'date',
   ];
   constructor(
-    private readonly collectioService: EarningService,
+    private readonly collectioService: CollectionService,
     private readonly paginatorService: PaginatorService,
     public dialog: MatDialog
   ) {

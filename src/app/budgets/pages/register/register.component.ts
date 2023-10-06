@@ -1,6 +1,6 @@
 import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { EarningService } from '../../services/earning.service';
+import { CollectionService } from '../../services/collection.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
@@ -21,7 +21,7 @@ export class RegisterComponent {
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: any,
     private fb: FormBuilder,
-    private earningService: EarningService,
+    private earningService: CollectionService,
     public dialogRef: MatDialogRef<RegisterComponent>
   ) { }
   save() {

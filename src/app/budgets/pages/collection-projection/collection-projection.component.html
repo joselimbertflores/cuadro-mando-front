@@ -1,0 +1,57 @@
+<p>
+  <mat-toolbar>
+    <span>PROYECCION RECAUDACION {{ searchDate.getFullYear() }}</span>
+    <span class="toolbar-spacer"></span>
+    <button mat-icon-button (click)="configDate()">
+      <mat-icon>settings</mat-icon>
+    </button>
+  </mat-toolbar>
+</p>
+<div class="container text-center animate__animated animate__fadeIn">
+  <div class="row">
+    <div class="col-12 shadow-lg p-4 mb-4 rounded">
+      <app-line [lineChartData]="charData"></app-line>
+    </div>
+    <div class="col-12">
+      <table class="table caption-top table-bordered">
+        <caption>
+          RECAUDACION POR MES
+        </caption>
+        <thead class="table-dark">
+          <tr>
+            <th scope="col" style="width: 10%">Mes</th>
+            <th scope="col" style="width: 20%">Proyectado</th>
+            <th scope="col" style="width: 20%">Recaudado</th>
+            <th scope="col" style="width: 20%">Diferencia</th>
+            <th scope="col" style="width: 20%">Acumulado</th>
+            <th scope="col" style="width: 10%">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of dataSource; let i = index">
+            <th scope="row">
+              {{ item.dateMonth | date : "MMMM" | uppercase }}
+            </th>
+            <td>{{ item.projection | currency : "Bs." }}</td>
+            <td>{{ item.collection | currency : "Bs." }}</td>
+            <td>{{ item.difference | currency : "Bs." }}</td>
+            <td>{{ item.acumulate | currency : "Bs." }}</td>
+            <td>
+              <div [ngSwitch]="item.status">
+                <div *ngSwitchCase="'EXCEDENTE'">
+                  <span class="badge bg-success">EXCEDENTE</span>
+                </div>
+                <div *ngSwitchCase="'DEFICIT'">
+                  <span class="badge bg-danger">DEFICIT</span>
+                </div>
+                <div *ngSwitchDefault>
+                  <span class="badge bg-warning">PENDIENTE</span>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

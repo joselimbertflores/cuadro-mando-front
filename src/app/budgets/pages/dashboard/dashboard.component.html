@@ -1,7 +1,6 @@
 <div class="container mt-4 text-center animate__animated animate__fadeIn">
-  <form [formGroup]="FormDates">
-    <h1 class="mt-6">GOBIERNO AUTONOMO MUNICIPAL DE SACABA</h1>
-    <ul class="list-group list-group-horizontal">
+  <h1 class="mt-6">GOBIERNO AUTONOMO MUNICIPAL DE SACABA</h1>
+  <!-- <ul class="list-group list-group-horizontal">
       <li
         class="list-group-item d-flex justify-content-between align-items-center"
       >
@@ -20,86 +19,87 @@
         MALO
         <span style="background-color: #d90429" class="color-box"></span>
       </li>
-    </ul>
+    </ul> -->
 
-    <div class="row">
-      <div *ngIf="earning" class="col-sm-6 mb-3">
-        <div class="card shadow">
-          <div class="card-header">
-            Recaudacion al {{ earning.lastRecord.date | date : "longDate" }}
-          </div>
-          <div class="card-body">
-            <app-gauge [gaugeChartData]="chartDataEarning"></app-gauge>
-          </div>
-          <ul class="list-group list-group-flush">
-            <li class="list-group-item">
-              RECAUDADO: {{ detailEarnin.earning | currency : "Bs." }}
-            </li>
-            <li class="list-group-item">
-              PROYECTADO:
-              {{ this.detailEarnin.yearProjection | currency : "Bs." }}
-            </li>
-          </ul>
-          <div class="card-footer d-flex justify-content-center">
-            <mat-form-field>
-              <mat-label>Selecciones una fecha</mat-label>
-              <input
-                matInput
-                formControlName="earningDate"
-                [matDatepicker]="pickerExecution"
-                (dateChange)="getCollection()"
-                readonly
-              />
-              <mat-datepicker-toggle
-                matIconSuffix
-                [for]="pickerExecution"
-              ></mat-datepicker-toggle>
-              <mat-datepicker touchUi #pickerExecution></mat-datepicker>
-            </mat-form-field>
-            <button mat-icon-button (click)="viewDetailsEarning()">
-              <mat-icon>lists</mat-icon>
-            </button>
-          </div>
+  <div class="row">
+    <div *ngIf="collection" class="col-sm-6 mb-3">
+      <div class="card shadow">
+        <div class="card-header fw-bold">
+          RECAUDACION AL
+          {{ collection.lastRecord.date | date : "longDate" | uppercase }}
         </div>
-      </div>
-      <div class="col-sm-6" *ngIf="execution">
-        <div class="card shadow">
-          <div class="card-header">
-            Ejecucion al {{ execution.lastRecord.date | date : "longDate" }}
-          </div>
-          <div class="card-body">
-            <app-gauge [gaugeChartData]="chartDataExecution"></app-gauge>
-          </div>
-          <ul class="list-group list-group-flush">
-            <li class="list-group-item">
-              EJECUTADO: {{ detailExecuted.executed | currency : "Bs." }}
-            </li>
-            <li class="list-group-item">
-              TOTAL: {{ detailExecuted.projection | currency : "Bs." }}
-            </li>
-          </ul>
-          <div class="card-footer d-flex justify-content-center">
-            <mat-form-field>
-              <mat-label>Seleccione una fecha</mat-label>
-              <input
-                matInput
-                formControlName="executionDate"
-                [matDatepicker]="picker"
-                (dateChange)="getExecution()"
-                readonly
-              />
-              <mat-datepicker-toggle
-                matIconSuffix
-                [for]="picker"
-              ></mat-datepicker-toggle>
-              <mat-datepicker touchUi #picker></mat-datepicker>
-            </mat-form-field>
-            <button mat-icon-button (click)="viewDetailsExecution()">
-              <mat-icon>lists</mat-icon>
-            </button>
-          </div>
+        <div class="card-body">
+          <app-gauge [gaugeChartData]="chartDataEarning"></app-gauge>
+        </div>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item">
+            RECAUDADO: {{ detailCollection.collection | currency : "Bs." }}
+          </li>
+          <li class="list-group-item">
+            PROYECTADO:
+            {{ detailCollection.yearProjection | currency : "Bs." }}
+          </li>
+        </ul>
+        <div class="card-footer d-flex justify-content-center">
+          <mat-form-field class="example-full-width">
+            <mat-label>FECHA RECAUDACION</mat-label>
+            <input
+              matInput
+              [(ngModel)]="collectionDate"
+              [matDatepicker]="picker"
+              (dateChange)="getCollection()"
+              readonly
+            />
+            <mat-datepicker-toggle
+              matIconSuffix
+              [for]="picker"
+            ></mat-datepicker-toggle>
+            <mat-datepicker touchUi #picker></mat-datepicker>
+          </mat-form-field>
+          <button mat-icon-button (click)="viewDetailsEarning()">
+            <mat-icon>lists</mat-icon>
+          </button>
         </div>
       </div>
     </div>
-  </form>
+    <div class="col-sm-6">
+      <div class="card shadow">
+        <div class="card-header fw-bold">
+          EJECUCION AL
+          {{ execution?.lastRecord.date | date : "longDate" | uppercase }}
+        </div>
+        <div class="card-body" *ngIf="execution">
+          <app-gauge [gaugeChartData]="chartDataExecution"></app-gauge>
+        </div>
+        <ul *ngIf="execution" class="list-group list-group-flush">
+          <li class="list-group-item">
+            EJECUTADO: {{ detailExecution.execution | currency : "Bs." }}
+          </li>
+          <li class="list-group-item">
+            TOTAL: {{ detailExecution.projection | currency : "Bs." }}
+          </li>
+        </ul>
+        <div class="card-footer d-flex justify-content-center">
+          <mat-form-field>
+            <mat-label>FECHA EJECUCION</mat-label>
+            <input
+              matInput
+              [(ngModel)]="executionDate"
+              [matDatepicker]="picker"
+              (dateChange)="getExecution()"
+              readonly
+            />
+            <mat-datepicker-toggle
+              matIconSuffix
+              [for]="picker"
+            ></mat-datepicker-toggle>
+            <mat-datepicker touchUi #picker></mat-datepicker>
+          </mat-form-field>
+          <button mat-icon-button (click)="viewDetailsExecution()">
+            <mat-icon>lists</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

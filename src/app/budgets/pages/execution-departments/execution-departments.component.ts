@@ -1,59 +1,68 @@
-import { Component } from '@angular/core';
-import { bounceInAnimation, bounceInOnEnterAnimation, bounceInUpOnEnterAnimation, bounceOnEnterAnimation, fadeInUpOnEnterAnimation } from 'angular-animations';
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { Location } from '@angular/common';
 import { ChartData } from 'chart.js';
-import { departmentExecution } from 'src/app/budgets/interfaces/execution-group.model';
-import { detailDepartment } from 'src/app/budgets/interfaces/execution/deparments.interface';
 import { ExecutionService } from 'src/app/budgets/services/execution.service';
-import { BarChartData } from 'src/app/shared/charts/interfaces/bar-chart.interface';
+import { executionDetail, groupedExecutionDetail } from '../../interfaces';
 
 @Component({
   selector: 'app-execution-departments',
   templateUrl: './execution-departments.component.html',
   styleUrls: ['./execution-departments.component.scss'],
-  animations: [
-    fadeInUpOnEnterAnimation({ duration: 1000 })
-  ]
 })
-export class ExecutionDepartmentsComponent {
-  date = new Date()
-  execution: departmentExecution[] = []
-  detalis?: detailDepartment
+export class ExecutionDepartmentsComponent implements OnInit {
+  searchDate: Date;
+  detalis?: executionDetail[] = [];
   chartData: ChartData<'bar'> = {
     labels: [],
-    datasets: []
+    datasets: [],
+  };
+  title = '';
+  constructor(
+    private executionService: ExecutionService,
+    private route: ActivatedRoute,
+    private _location: Location
+  ) {}
+  ngOnInit(): void {
+    this.route.params.subscribe((params) => {
+      this.searchDate = new Date(parseInt(params['date']));
+      this.executionService
+        .getDetailByDate(this.searchDate)
+        .subscribe((data) => {
+          this.chartData = this.createChartData(data);
+          this.selectSecretary(1);
+        });
+    });
   }
-  title: string = ''
-  constructor(private executionService: ExecutionService) {
-    this.executionService.getExecutionByDepartments(this.date).subscribe(data => {
-      this.execution = data
-      const values: number[] = []
-      const labels: string[] = []
-      const projections: number[] = []
-      data.forEach(el => {
-        values.push(el.presupuesto_vigente)
-        labels.push(el._id)
-        projections.push(el.presupuesto_ejecutado)
-      })
-      this.chartData = {
-        labels: labels,
-        datasets: [{ label: 'VIGENTE', data: values }, { label: 'EJECUTADO', data: projections }]
+
+  selectSecretary(dataSetPosition: number) {
+    const label = this.chartData.labels[dataSetPosition] as string;
+    this.title = label;
+    this.executionService
+      .getExecutionByDepartment(this.searchDate, `${label}`)
+      .subscribe((details) => {
+        this.detalis = details;
+      });
+  }
+  createChartData(data: groupedExecutionDetail): ChartData<'bar'> {
+    const labels: string[] = [];
+    const values: number[][] = [[], []];
+    data.execution.forEach(
+      ({ presupuesto_vigente, presupuesto_ejecutado, _id }) => {
+        values[0].push(presupuesto_vigente);
+        values[1].push(presupuesto_ejecutado);
+        labels.push(_id);
       }
-
-    })
+    );
+    return {
+      labels,
+      datasets: [
+        { label: 'VIGENTE', data: values[0] },
+        { label: 'EJECUTADO', data: values[1] },
+      ],
+    };
   }
-
-  selectSecretary(position: number) {
-    this.detalis = undefined
-    this.title = this.execution[position]._id
-    this.executionService.getDetailsExecutionDepartment(this.date, this.execution[position]._id).subscribe(details => {
-      this.detalis = details
-    })
-  }
-  getPercent(initial: number, project: number): { value: string, progressClass: string } {
-    if (project === 0) return { value: '0', progressClass: 'bg-danger' }
-    const percent = (initial * 100) / project
-    if (percent < 40) return { value: '0', progressClass: 'bg-danger' }
-    else if (percent >= 40 && percent < 80) return { value: percent.toFixed(2), progressClass: 'bg-warning' }
-    else return { value: percent.toFixed(2), progressClass: 'bg-success' }
+  back() {
+    this._location.back();
   }
 }
