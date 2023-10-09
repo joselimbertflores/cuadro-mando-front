@@ -13,7 +13,6 @@ export class CollectionHistoryComponent {
   chartData: ChartData<'line'> = {
     datasets: [],
     labels: [
-      '',
       'ENERO',
       'FEBRERO',
       'MARZO',

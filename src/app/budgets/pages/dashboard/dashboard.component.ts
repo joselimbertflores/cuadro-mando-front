@@ -78,7 +78,7 @@ export class DashboardComponent implements AfterViewInit {
 
   viewDetailsExecution() {
     this.router.navigate([
-      'execution',
+      'executions',
       new Date(this.execution.lastRecord.date).getTime(),
     ]);
   }

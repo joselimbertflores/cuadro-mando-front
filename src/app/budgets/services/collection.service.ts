@@ -60,7 +60,7 @@ export class CollectionService {
         map((resp) => {
           let acumulate = 0;
           return resp.projection.months.map((monthProjection, index) => {
-            const dateMonth = new Date(date.getFullYear(), index + 1, 1);
+            const dateMonth = new Date(date.getFullYear(), index, 1);
             const totalMonthProjection = Object.values(monthProjection).reduce(
               (a, b) => a + b,
               0
