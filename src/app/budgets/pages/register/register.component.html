@@ -5,76 +5,36 @@
       <div class="row">
         <mat-form-field class="full-width">
           <mat-label>Actividades</mat-label>
-          <input
-            matInput
-            currencyMask
-            formControlName="ACTIVIDADES"
-            [options]="{
-              align: 'left',
-              prefix: 'Bs. ',
-              thousands: '.',
-              decimal: ',',
-              allowNegative: false
-            }"
-          />
+          <input ali matInput type="number" formControlName="ACTIVIDADES" />
+          <span matSuffix>Bs.</span>
         </mat-form-field>
       </div>
       <div class="row">
         <mat-form-field class="full-width">
           <mat-label>Inmuebles</mat-label>
-          <input
-            matInput
-            currencyMask
-            formControlName="INMUEBLES"
-            [options]="{
-              align: 'left',
-              prefix: 'Bs. ',
-              thousands: '.',
-              decimal: ',',
-              allowNegative: false
-            }"
-          />
+          <input matInput formControlName="INMUEBLES" />
+          <span matSuffix>Bs.</span>
         </mat-form-field>
       </div>
       <div class="row">
         <mat-form-field class="full-width">
           <mat-label>Tasas</mat-label>
-          <input
-            matInput
-            currencyMask
-            formControlName="TASAS"
-            [options]="{
-              align: 'left',
-              prefix: 'Bs. ',
-              thousands: '.',
-              decimal: ',',
-              allowNegative: false
-            }"
-          />
+          <input matInput formControlName="TASAS" type="number" />
+          <span matSuffix>Bs.</span>
         </mat-form-field>
       </div>
       <div class="row">
         <mat-form-field class="full-width">
           <mat-label>Vehiculos</mat-label>
-          <input
-            matInput
-            currencyMask
-            formControlName="VEHICULOS"
-            [options]="{
-              align: 'left',
-              prefix: 'Bs. ',
-              thousands: '.',
-              decimal: ',',
-              allowNegative: false
-            }"
-          />
+          <input matInput formControlName="VEHICULOS" type="number" />
+          <span matSuffix>Bs.</span>
         </mat-form-field>
       </div>
       <div class="row">
         <mat-form-field>
           <mat-label>Fecha de actualizacion</mat-label>
           <input matInput formControlName="date" [matDatepicker]="picker" />
-          <mat-hint>MM/DD/YYYY</mat-hint>
+          <mat-hint>Dia/ Mes/ Año</mat-hint>
           <mat-datepicker-toggle
             matIconSuffix
             [for]="picker"

@@ -20,10 +20,10 @@
         <thead class="table-dark">
           <tr>
             <th scope="col" style="width: 10%">Mes</th>
-            <th scope="col" style="width: 20%">Proyectado</th>
-            <th scope="col" style="width: 20%">Recaudado</th>
-            <th scope="col" style="width: 20%">Diferencia</th>
-            <th scope="col" style="width: 20%">Acumulado</th>
+            <th scope="col" style="width: 20%">Proyectado en Bs.</th>
+            <th scope="col" style="width: 20%">Recaudado en Bs.</th>
+            <th scope="col" style="width: 20%">Diferencia en Bs.</th>
+            <th scope="col" style="width: 20%">Acumulado en Bs.</th>
             <th scope="col" style="width: 10%">Estado</th>
           </tr>
         </thead>
@@ -32,10 +32,10 @@
             <th scope="row">
               {{ item.dateMonth | date : "MMMM" | uppercase }}
             </th>
-            <td>{{ item.projection | currency : "Bs." }}</td>
-            <td>{{ item.collection | currency : "Bs." }}</td>
-            <td>{{ item.difference | currency : "Bs." }}</td>
-            <td>{{ item.acumulate | currency : "Bs." }}</td>
+            <td>{{ item.projection | currency : " " }}</td>
+            <td>{{ item.collection | currency : " " }}</td>
+            <td>{{ item.difference | currency : " " }}</td>
+            <td>{{ item.acumulate | currency : " " }}</td>
             <td>
               <div [ngSwitch]="item.status">
                 <div *ngSwitchCase="'EXCEDENTE'">
