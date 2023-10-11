@@ -20,7 +20,10 @@ export class ExecutionComponent {
   get(group: 0 | 1) {
     const date = new Date(this.dates[group]);
     this.executionService.getByDate(date).subscribe((data) => {
-      this.dataSourcce[group] = data.execution;
+      this.dataSourcce[group] = {
+        ...data.execution,
+        lastRecord: data.lastRecord.date,
+      };
       const percent = (data.execution.ejecutado * 100) / data.execution.vigente;
       const color =
         percent >= 80
@@ -38,6 +41,10 @@ export class ExecutionComponent {
   get difference(): { value: number; status: string } {
     if (this.dataSourcce.length < 2) return { value: 0, status: '' };
     const value = this.dataSourcce[0].ejecutado - this.dataSourcce[1].ejecutado;
-    return { value, status: value > 0 ? 'Excedente' : 'Deficit' };
+    return {
+      value,
+      status:
+        value > 0 ? 'EXCEDENTE' : value < 0 ? 'DEFICIT' : 'SIN DIFERENCIA',
+    };
   }
 }

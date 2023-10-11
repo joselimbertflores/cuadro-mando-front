@@ -21,6 +21,10 @@
         <mat-datepicker #datepicker1></mat-datepicker>
       </mat-form-field>
       <div class="card shadow" *ngIf="chartData[0]">
+        <div class="card-header fw-bold">
+          RECAUDACION AL
+          {{ detailCollection(0).lastRecord | date : "longDate" | uppercase }}
+        </div>
         <div class="card-body">
           <app-gauge [gaugeChartData]="chartData[0]"></app-gauge>
         </div>
@@ -51,6 +55,10 @@
         <mat-datepicker #datepicker2></mat-datepicker>
       </mat-form-field>
       <div class="card shadow" *ngIf="chartData[1]">
+        <div class="card-header fw-bold">
+          RECAUDACION AL
+          {{ detailCollection(1).lastRecord | date : "longDate" | uppercase }}
+        </div>
         <div class="card-body">
           <app-gauge [gaugeChartData]="chartData[1]"></app-gauge>
         </div>
@@ -72,7 +80,7 @@
         <tr>
           <th scope="col">RUBROS</th>
           <th scope="col">{{ dates[0] | date : "longDate" }}</th>
-          <th scope="col">{{ dates[0] | date : "longDate" }}</th>
+          <th scope="col">{{ dates[1] | date : "longDate" }}</th>
           <th scope="col">status</th>
         </tr>
       </thead>

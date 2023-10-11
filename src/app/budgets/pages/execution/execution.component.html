@@ -19,6 +19,10 @@
         <mat-datepicker #picker1></mat-datepicker>
       </mat-form-field>
       <div class="card shadow-lg rounded" *ngIf="chartDataExecution1[0]">
+        <div class="card-header fw-bold">
+          EJECUCION AL
+          {{ dataSourcce[0].lastRecord | date : "longDate" | uppercase }}
+        </div>
         <div class="card-body">
           <app-gauge [gaugeChartData]="chartDataExecution1[0]"></app-gauge>
         </div>
@@ -51,6 +55,10 @@
         <mat-datepicker #picker2></mat-datepicker>
       </mat-form-field>
       <div class="card shadow-lg rounded" *ngIf="chartDataExecution1[1]">
+        <div class="card-header fw-bold">
+          EJECUCION AL
+          {{ dataSourcce[1].lastRecord | date : "longDate" | uppercase }}
+        </div>
         <div class="card-body">
           <app-gauge
             *ngIf="chartDataExecution1"
@@ -81,10 +89,20 @@
       </thead>
       <tbody>
         <tr>
-          <td>{{ this.chartDataExecution1[0]?.data }} %</td>
-          <td>{{ this.chartDataExecution1[1]?.data }}</td>
+          <td>{{ this.chartDataExecution1[0]?.data.toFixed(2) }} %</td>
+          <td>{{ this.chartDataExecution1[1]?.data.toFixed(2) }} %</td>
           <td>{{ difference.value | currency : "Bs." }}</td>
-          <td>{{ difference.status }}</td>
+          <td>
+            <div [ngSwitch]="difference.status">
+              <div *ngSwitchCase="'EXCEDENTE'">
+                <span class="badge bg-success">EXCEDENTE</span>
+              </div>
+              <div *ngSwitchCase="'DEFICIT'">
+                <span class="badge bg-danger">DEFICIT</span>
+              </div>
+              <div *ngSwitchDefault>SIN DIFERENCIA</div>
+            </div>
+          </td>
         </tr>
       </tbody>
     </table>

@@ -87,7 +87,7 @@ export class DashboardComponent implements AfterViewInit {
       width: '1300px',
       data: {
         collection: this.collection,
-        date: new Date(),
+        date: this.collection.lastRecord.date,
       },
     });
   }

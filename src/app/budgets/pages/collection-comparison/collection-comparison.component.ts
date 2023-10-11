@@ -29,6 +29,7 @@ export class CollectionComparisonComponent {
     collection: number;
     monthProjection: number;
     yearProjection: number;
+    lastRecord: string;
   } {
     const {
       collection: { _id, ...values },
@@ -40,7 +41,12 @@ export class CollectionComparisonComponent {
     const monthProjection = Object.values(
       this.dataSource[group].monthProjection
     ).reduce((a, b) => a + b, 0);
-    return { collection, yearProjection, monthProjection };
+    return {
+      collection,
+      yearProjection,
+      monthProjection,
+      lastRecord: this.dataSource[group].lastRecord.date,
+    };
   }
 
   createChartData(group: 0 | 1) {
