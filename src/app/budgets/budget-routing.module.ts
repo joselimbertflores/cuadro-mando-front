@@ -38,6 +38,7 @@ const routes: Routes = [
   { path: 'collection/history', component: CollectionHistoryComponent },
   { path: 'executions/comparation', component: ExecutionComponent },
   { path: 'executions/:date', component: ExecutionDepartmentsComponent },
+  { path: '', redirectTo: '/dashboard', pathMatch: 'full' },
 ];
 
 @NgModule({

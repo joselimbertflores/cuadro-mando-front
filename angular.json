@@ -28,6 +28,8 @@
               "src/favicon.ico",
               "src/assets",
               "src/manifest.webmanifest",
+              "src/manifest.webmanifest",
+              "src/manifest.webmanifest",
               "src/manifest.webmanifest"
             ],
 						"styles": [
@@ -74,19 +76,19 @@
 				"serve": {
 					"builder": "@angular-devkit/build-angular:dev-server",
 					"configurations": {
-						"production": {
-							"browserTarget": "cuadro-mando:build:production"
+            "production": {
+              "buildTarget": "cuadro-mando:build:production"
 						},
-						"development": {
-							"browserTarget": "cuadro-mando:build:development"
+            "development": {
+              "buildTarget": "cuadro-mando:build:development"
 						}
 					},
 					"defaultConfiguration": "development"
 				},
 				"extract-i18n": {
 					"builder": "@angular-devkit/build-angular:extract-i18n",
-					"options": {
-						"browserTarget": "cuadro-mando:build"
+          "options": {
+            "buildTarget": "cuadro-mando:build"
 					}
 				},
 				"test": {
@@ -100,6 +102,8 @@
 						"assets": [
               "src/favicon.ico",
               "src/assets",
+              "src/manifest.webmanifest",
+              "src/manifest.webmanifest",
               "src/manifest.webmanifest",
               "src/manifest.webmanifest"
             ],
