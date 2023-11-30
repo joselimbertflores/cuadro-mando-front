@@ -58,9 +58,13 @@ export class AuthInterceptor implements HttpInterceptor {
       error.status !== 401 &&
       error.status !== 404
     ) {
+      const message =
+        typeof error.error.message === 'string'
+          ? error.error.message
+          : 'El formato de celdas proporcionado no es válido.';
       Swal.fire({
         title: 'Solicitud incorrecta',
-        text: error.error.message,
+        text: message,
         icon: 'warning',
         confirmButtonText: 'Aceptar',
       });
